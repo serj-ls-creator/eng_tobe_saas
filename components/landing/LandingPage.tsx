@@ -335,7 +335,7 @@ export default function LandingPage() {
                 <div className="flex items-center gap-2">
                   <span className="text-lg">{TIKTOK_SVG_LG}</span>
                   <div className="flex flex-col">
-                    <span className="text-[#FF3D71] font-bold text-sm">237.000+</span>
+                    <span className="text-[#FF3D71] font-bold text-sm">238.000+</span>
                     <span className="text-neutral-500 text-[10px]">followers on TikTok</span>
                   </div>
                 </div>
@@ -345,7 +345,7 @@ export default function LandingPage() {
                 <div className="flex items-center gap-2">
                   <span className="text-lg" style={{ backgroundImage: 'linear-gradient(to right, #A855F7, #EC4899)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>{INSTAGRAM_SVG_LG}</span>
                   <div className="flex flex-col">
-                    <span className="font-bold text-sm" style={{ backgroundImage: 'linear-gradient(to right, #C084FC, #F472B6)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>9.600+</span>
+                    <span className="font-bold text-sm" style={{ backgroundImage: 'linear-gradient(to right, #C084FC, #F472B6)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>12.500+</span>
                     <span className="text-neutral-500 text-[10px]">followers on Instagram</span>
                   </div>
                 </div>
@@ -1312,7 +1312,7 @@ export default function LandingPage() {
                 </div>
               </div>
               <div>
-                <div className="text-4xl font-bold text-white">237,000+</div>
+                <div className="text-4xl font-bold text-white">238,000+</div>
                 <div className="text-sm text-neutral-400 mt-1">followers on TikTok</div>
               </div>
               <p className="text-sm text-neutral-400 leading-relaxed flex-1">
@@ -1339,7 +1339,7 @@ export default function LandingPage() {
                 </div>
               </div>
               <div>
-                <div className="text-4xl font-bold text-white">9,600+</div>
+                <div className="text-4xl font-bold text-white">12,500+</div>
                 <div className="text-sm text-neutral-400 mt-1">followers on Instagram</div>
               </div>
               <p className="text-sm text-neutral-400 leading-relaxed flex-1">
