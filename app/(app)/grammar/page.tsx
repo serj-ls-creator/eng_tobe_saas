@@ -3,8 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { TopBarServer as TopBar } from "@/components/layout/TopBarServer";
 import { GRAMMAR_SECTIONS } from "@/constants/grammar";
-import { GrammarTree } from "@/components/grammar/GrammarTree";
-import { TensesSection } from "@/components/grammar/TensesSection";
+import { GrammarSearchBrowser } from "@/components/grammar/GrammarSearchBrowser";
 import { getLearningProgressSnapshot } from "@/lib/learning-progress";
 import { isPremium } from "@/lib/isPremium";
 import { createPageMetadata } from "@/lib/metadata";
@@ -20,8 +19,6 @@ export const metadata: Metadata = createPageMetadata({
 export default async function GrammarPage() {
   const progress = await getLearningProgressSnapshot();
   const premium = await isPremium();
-  const grammarSections = GRAMMAR_SECTIONS.filter((section) => section.id !== "tenses");
-  const tensesSection = GRAMMAR_SECTIONS.find((section) => section.id === "tenses");
 
   return (
     <>
@@ -51,8 +48,7 @@ export default async function GrammarPage() {
           </p>
         </div>
 
-        <GrammarTree sections={grammarSections} progress={progress} />
-        {tensesSection ? <TensesSection section={tensesSection} progress={progress} isPremium={premium} /> : null}
+        <GrammarSearchBrowser sections={GRAMMAR_SECTIONS} progress={progress} isPremium={premium} />
       </div>
     </>
   );
