@@ -1033,6 +1033,18 @@ export const GAME_CATS: Category[] = [
     order: 2
   },
   {
+    id: "word-dive",
+    name: "Word Dive",
+    description: "Dive into English vocabulary clues",
+    icon: "Waves",
+    color: UI_COLORS.yellow,
+    section: "games",
+    href: "/games/word-dive",
+    access: "free",
+    isFree: true,
+    order: 3
+  },
+  {
     id: "memory",
     name: "Memory",
     description: "Match vocabulary pairs",
@@ -1042,7 +1054,7 @@ export const GAME_CATS: Category[] = [
     href: "/games/memory",
     access: "free",
     isFree: true,
-    order: 3
+    order: 4
   },
   {
     id: "negotiation",
@@ -1054,6 +1066,6 @@ export const GAME_CATS: Category[] = [
     href: "/games/negotiation",
     access: "premium",
     isFree: false,
-    order: 4
+    order: 5
   }
 ];

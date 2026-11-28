@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 
 import { createSupabaseServerClient } from '@/lib/supabase';
 
-const GAME_TYPES = ['wordle', 'wordsearch'] as const;
+const GAME_TYPES = ['wordle', 'wordsearch', 'word-dive'] as const;
 type GameType = (typeof GAME_TYPES)[number];
 
 export async function POST(request: NextRequest) {

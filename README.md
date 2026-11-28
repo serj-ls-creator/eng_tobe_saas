@@ -1,71 +1,42 @@
 # Eng Tobe SaaS
 
-Modern English learning platform built with Next.js 14, featuring interactive activities, gamification, premium content, and comprehensive language learning tools.
+Modern English learning platform built with Next.js 14 (App Router), featuring interactive grammar, vocabulary, sentences, idioms, personal dictionary tools, educational games, spaced repetition, and subscription billing.
 
 ## Features
 
 ### Learning Sections
-- **Words** - Vocabulary building with categories (Pronounce, Basic→Advanced, Synonyms, Antonyms, Formal→Informal, Rude→Polite, Time Words, Slang)
-- **Sentences** - Sentence construction from A1 to C2 levels, Phrasal Verbs, Everyday Situations, Error Correction
-- **Idioms** - Learn idioms with interactive activities across 7 categories (Food, Weather, Emotional, Body Parts, Animal, Business, Slang)
-- **Games** - Educational games (Wordle, Memory, Negotiations)
+- **Words** — Vocabulary building across 8 categories (Pronounce, Basic→Advanced, Synonyms, Antonyms, Formal→Informal, Rude→Polite, Time Words, Slang)
+- **Sentences** — Sentence construction from A1 to C2 levels, Everyday Situations, and Error Hunt
+- **Phrasal Verbs** — Dedicated phrasal verbs practice across Work & Career, Relationships & Social, Mind & Emotions, and Daily Life
+- **Idioms** — 7 idiom categories (Food, Weather, Emotional, Body Parts, Animal, Business, Slang) across 3 difficulty levels
+- **Grammar** — 18 grammar sections with interactive rules, exercises, and an integrated search bar above **Adjectives** supporting two modes (**Topic Names** and **Inside Rules**). Includes **Articles** (Rule, Fill-the-gap, Find the Mistake), **Adjective Order** (Rule, Sentence Builder), **Word Order** (Rule, Find the Mistake), dynamic topic lessons/exercises, and a premium **Tenses** section (which displays a `Premium` badge and links to `/store` for non-premium users)
+- **My Vocabulary** — Personal vocabulary builder for authenticated users (`add`, `list`, `settings`, and `learn` with Cards, Multiple Choice, Type the Word, and Unscramble)
+- **Games** — Wordle (4–8 letters), Wordsearch (4–7 letter grids), Memory, and Negotiations (premium dialogue quests)
 
-### Interactive Activities
-- **Cards** - Flip card learning with progress tracking
-- **Multiple Choice** - Test understanding
-- **Synonym Pair** - Match words with meanings
-- **Fill the Blanks** - Complete sentences
-- **Find the Mistake** - Error identification and correction
-- **Sentence Builder** - Construct sentences
-- **Letter Hunt** - Find missing letters
-- **Word Check** - Verify word pairs
-- **Unscramble** - Arrange letters correctly
-- **Level Match** - Match sentence difficulty levels
-- **Progression Match** - Advanced matching exercises
-- **Error Hunt** - Find and correct errors
-- **Listen & Pick** - Audio comprehension exercises
-- **Sentence Pairs** - Match sentence pairs
+### Learning Mechanics & Gamification
+- **Interactive Activities** — Cards (3D flip), Multiple Choice, Synonym Pair, Fill the Blanks / Fill the Gap, Find the Mistake, Sentence Builder, Letter Hunt, Word Check, Unscramble, Level Match, Error Hunt, Listen & Pick, Sentence Pairs, and Type the Word
+- **Spaced Repetition (`Recall`)** — Scheduled review queue (`next_recall_at`) grouped across Words, Phrasal Verbs, Sentences, Idioms, and Grammar
+- **Progress & Streaks** — Section completion percentages on `/profile`, status border highlights (green/purple), points system, and weekly streak bonuses
+- **Audio Support** — English Text-to-Speech via `StrictEnglishTTS` (`SpeechSynthesis` API) and UI sound effects
 
-### Premium Features
-- Tiered access (Free/Premium)
-- Progress tracking and streaks
-- Points system with leaderboards
-- Advanced content categories
-- Audio pronunciation tools
-- Technical support
-- Contact forms
-- **Spaced repetition system** (Recall) for optimized learning
-
-### Technical Features
-- **PWA** - Installable on mobile devices
-- **Responsive Design** - Works on all screen sizes
-- **Real-time Progress** - Database-driven tracking
-- **Audio Support** - Premium English TTS engine using SpeechSynthesis API
-- **Contact System** - User feedback and support
-- **Technical Support** - Dedicated help section
+### Subscription, Auth & PWA
+- **Tiered Access** — Free and Premium content powered by Supabase auth/profiles and **Creem** checkout, customer portal, and webhook integration
+- **PWA** — Installable mobile-first web app with `manifest.ts` and Service Worker (`public/sw.js`)
+- **Support & Legal** — Built-in Help/Technical Support articles, Contact page, About, Privacy Policy, Terms of Use, and Account Deletion flow
 
 ## Tech Stack
 
 ### Frontend
-- **Next.js 14.2.35** - React framework with App Router
-- **React 18.3.1** - UI library
-- **TypeScript 5.7.2** - Type safety
-- **Tailwind CSS 3.4.17** - Styling
-- **Lucide React 0.511.0** - Icons
-- **Radix UI** - Component primitives
-- **React Hook Form 7.53.0** - Form handling
-- **Zod 3.23.8** - Schema validation
-- **Vercel Analytics 2.0.1** - Performance tracking
+- **Next.js 14.2.35** (App Router)
+- **React 18.3.1** & **TypeScript 5.7.2**
+- **Tailwind CSS 3.4.17** & **Radix UI** (`@radix-ui/react-slot`)
+- **Lucide React 0.511.0**
+- **React Hook Form 7.53.0** & **Zod 3.23.8**
+- **Vercel Analytics 2.0.1**
 
-### Backend & Database
-- **Supabase** - Authentication and database
-- **Supabase SSR** - Server-side integration
-
-### Development Tools
-- **React Hook Form** - Form handling
-- **Zod** - Schema validation
-- **ESLint** - Code linting
-- **TypeScript** - Static type checking
+### Backend, Database & Payments
+- **Supabase** (`@supabase/supabase-js`, `@supabase/ssr`) — Authentication, PostgreSQL database, and RLS policies
+- **Creem** (`@creem_io/nextjs`) — Subscription checkout, portal, and webhook verification
 
 ## Quick Start
 
@@ -78,149 +49,71 @@ Modern English learning platform built with Next.js 14, featuring interactive ac
 
 2. **Configure environment variables**
 
-   Copy `.env.example` to `.env.local` and fill in the values:
+   Copy `.env.example` to `.env.local` and fill in your Supabase keys:
+   - `NEXT_PUBLIC_SUPABASE_URL`
+   - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+   - `SUPABASE_SERVICE_ROLE_KEY`
 
-   - `NEXT_PUBLIC_SUPABASE_URL` - Your Supabase project URL
-   - `NEXT_PUBLIC_SUPABASE_ANON_KEY` - Supabase anonymous key
-   - `SUPABASE_SERVICE_ROLE_KEY` - Supabase service role key
+   Configure any payment/webhook environment variables required for Creem checkout in production.
 
 3. **Database setup**
-   ```bash
-   # Run the SQL migrations script in Supabase SQL editor
-   cat supabase/migrations.sql
-   ```
+
+   Apply the base schema and migrations from `supabase/schema.sql`, `supabase/migrations.sql`, and `supabase/migrations/` in your Supabase SQL editor.
 
 4. **Run development server**
    ```bash
    npm run dev
    ```
-   
+
    Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ## Project Structure
 
-```
+```text
 eng_tobe_saas/
- app/                    # Next.js App Router pages
-   api/                 # API routes (activity, me, points, premium, streak)
-   auth/                # Authentication pages (login, signup, reset-password, update-password)
-   about/               # About pages (privacy-policy, terms-of-use)
-   contact/             # Contact page
-   games/               # Game implementations (wordle, memory, negotiation)
-   idioms/              # Idioms learning with 7 categories
-   sentences/           # Sentence construction (A1-C2, phrasal-verbs, everyday-situations)
-   words/               # Vocabulary building with 8 categories
-   premium/             # Premium subscription page
-   profile/             # User profile page
-   recall/              # Spaced repetition system
-   store/               # In-app store
-   more/                # Additional features
-   technical-support/   # Support and help pages
- components/            # React components
-   ui/                  # Base UI components (cards, buttons, modals, etc.)
-   layout/              # Layout components (TopBar, BottomNav, ProfileSection)
-   audio/               # Strict English Text-to-Speech component
-   auth/                # Authentication forms
-   cards/               # Activity components (FlipCard, IdiomFlipCard, PhrasalVerbFlipCard)
-   games/               # Game-specific components
-   words/               # Words section components
-   sentences/           # Sentences section components
-   about/               # About page components
-   contact/             # Contact form components
-   more/                # Additional features components
-   technical-support/   # Support components
- data/                  # Learning content
-   words/               # Word data by category (8 main categories)
-   idioms/              # Idiom collections (7 categories × 3 levels × 10 idioms)
-   games/               # Game data (wordle words, etc.)
- lib/                   # Utilities and helpers
-   supabase-*.ts        # Supabase clients (with global browser singleton)
-   profile.ts           # Profile utilities
-   learning-progress*.ts # Learning progress tracking (server/client)
-   complete-activity.ts # Activity completion utilities
-   add-points.ts        # Point-adding utilities
- hooks/                 # Custom React hooks
- types/                 # TypeScript definitions
- constants/             # App constants and categories
- supabase/              # Database schema and migrations
+├── app/
+│   ├── page.tsx                        # Public landing page
+│   ├── (app)/                          # App shell routes (home, learning, profile, store)
+│   │   ├── home/                       # Authenticated home dashboard
+│   │   ├── words/                      # Vocabulary categories & pronunciation
+│   │   ├── sentences/                  # A1-C2, everyday situations, phrasal verbs
+│   │   ├── phrasal-verbs/              # Dedicated phrasal verbs entry
+│   │   ├── idioms/                     # Idioms by category & level
+│   │   ├── grammar/                    # Grammar browser, search, rules & exercises
+│   │   ├── vocabulary/                 # Personal "My Vocabulary" trainer
+│   │   ├── games/                      # Wordle, Wordsearch, Memory, Negotiations
+│   │   ├── recall/                     # Spaced repetition queue
+│   │   ├── profile/                    # User stats & section progress
+│   │   ├── store/ & checkout/          # Premium store & Creem checkout
+│   │   ├── auth/                       # Login, signup, password reset, callback
+│   │   └── about/, contact/, more/, settings/, technical-support/, delete-account/
+│   └── api/                            # API routes (activity, learning-progress, points, streak, profile, premium, checkout, webhook/creem, games/daily-play, account/delete)
+├── components/
+│   ├── grammar/                        # GrammarSearchBrowser, GrammarTree, TensesSection, lessons & games
+│   ├── words/, sentences/              # Section trees & pronunciation clients
+│   ├── vocabulary/, recall/, cards/    # Personal dictionary, recall tree, flip cards
+│   ├── games/, audio/, auth/, layout/  # Game clients, StrictEnglishTTS, TopBar, BottomNav
+│   └── ui/                             # Shared UI primitives, CompletionModal, PremiumBadge, StreakBar
+├── constants/                          # Categories, grammar tree (GRAMMAR_SECTIONS), grammar-lessons, UI copy
+├── data/                               # Words, sentences, idioms, grammar exercises, wordsearch & wordle data
+├── lib/                                # Supabase clients, progress & recall engine, vocabulary, sound effects
+├── hooks/                              # useIsPremium, useUser, useSoundEffects, useAutoFlip, use-cookie-consent
+├── types/                              # TypeScript definitions
+└── supabase/                           # Base schema and SQL migrations
 ```
 
 ## Available Scripts
 
-- `npm run dev` - Start development server
-- `npm run build` - Build for production
-- `npm run start` - Start production server
-- `npm run lint` - Run ESLint
-- `npm run typecheck` - Type checking
-
-## Database Schema
-
-### Main Tables
-- **profiles** - User profiles, streaks, daily activities, and points
-- **weekly_streak** - Weekly progress and full 7-day bonus awards
-- **learning_activity_progress** - Learning progress, scores, and spaced repetition recall schedules
-
-### Setup
-Run the SQL from `supabase/migrations.sql` in your Supabase project to create all necessary tables, constraints, and RLS policies with automatic fallback-ready RPC functions.
-
-## Deployment
-
-### Vercel (Recommended)
-1. Connect your repository to Vercel
-2. Add environment variables in Vercel dashboard
-3. Deploy automatically on push to main branch
-
-### Environment Variables for Production
-- All variables from `.env.example`
-- `NEXT_PUBLIC_APP_URL` - Your production URL
-
-## Learning Content
-
-### Categories Structure
-- **Free Content**: Basic vocabulary, fundamental idioms, Wordle and Memory games
-- **Premium Content**: Advanced vocabulary, specialized idioms, Negotiations game, advanced sentence exercises
-
-### Activity Types
-Each category includes multiple activity types designed for different learning styles and difficulty levels:
-- **Words**: Cards, Synonym Pair, Multiple Choice, Letter Hunt, Word Check, Unscramble
-- **Sentences**: Level Match, Progression Match, Error Hunt, Pairs, Phrases
-- **Idioms**: Cards, Multiple Choice, Synonym Pair, Fill Blanks, Find Mistake, Sentence Builder, Listen & Pick
-- **Games**: Wordle (4-8 letters), Memory (various categories and sizes), Negotiations
-
-## Contributing
-
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Add tests if applicable
-5. Submit a pull request
+- `npm run dev` — Start development server
+- `npm run build` — Build for production
+- `npm run start` — Start production server
+- `npm run lint` — Run ESLint
+- `npm run typecheck` — Run TypeScript type checking (`tsc --noEmit`)
 
 ## Documentation
 
-- [STRUKTURA.md](./STRUKTURA.md) - Detailed project structure and implementation
-- [CARDS_IMPLEMENTATION.md](./CARDS_IMPLEMENTATION.md) - Cards activity implementation guide
-
-## Key Features
-
-### Comprehensive Learning System
-- **8 Word Categories**: From pronunciation to slang, covering all aspects of vocabulary
-- **Dynamic Sentence Exercises**: A1-C2 levels, phrasal verbs, everyday situations
-- **7 Idiom Categories**: 30 idioms per category across 3 difficulty levels
-- **3 Educational Games**: Wordle, Memory, and Negotiations
-
-### Advanced Interactions
-- **13 Activity Types**: Cards, Multiple Choice, Synonym Pair, Fill Blanks, Error Correction, and more
-- **Audio Support**: Premium Strict English TTS engine for high-quality pronunciation practice
-- **Progress Tracking**: Real-time database-driven progress monitoring
-- **Gamification**: Points, streaks, and leaderboards
-- **Spaced Repetition**: Intelligent recall system for optimized learning retention
-
-### Modern Architecture
-- **Next.js 14 App Router**: Latest React framework with server components
-- **TypeScript**: Full type safety across the application
-- **Supabase**: Authentication, database, and real-time features
-- **PWA Support**: Installable on mobile devices with offline capabilities
-- **Responsive Design**: Optimized for all screen sizes
+- [STRUKTURA.md](./STRUKTURA.md) — Detailed project structure overview (in Russian)
+- [CARDS_IMPLEMENTATION.md](./CARDS_IMPLEMENTATION.md) — Cards activity implementation notes
 
 ## License
 

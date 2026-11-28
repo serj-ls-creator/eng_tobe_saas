@@ -14,7 +14,7 @@ export async function POST(req: NextRequest) {
     
     if (activityType === 'negotiation') {
       maxAllowedPoints = 10;
-    } else if (activityType === 'wordle' || activityType === 'memory') {
+    } else if (activityType === 'wordle' || activityType === 'word-dive' || activityType === 'memory') {
       maxAllowedPoints = 10;
     } else if (activityType === 'completion-modal') {
       maxAllowedPoints = 20; // Allow up to 20 points for lesson completions

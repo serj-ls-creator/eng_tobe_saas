@@ -65,7 +65,7 @@ ADD COLUMN IF NOT EXISTS daily_activities INTEGER NOT NULL DEFAULT 0;
 CREATE TABLE IF NOT EXISTS public.game_daily_plays (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   user_id UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
-  game_type TEXT NOT NULL CHECK (game_type IN ('wordle', 'wordsearch')),
+  game_type TEXT NOT NULL CHECK (game_type IN ('wordle', 'wordsearch', 'word-dive')),
   played_on DATE NOT NULL,
   created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
   UNIQUE (user_id, game_type, played_on)

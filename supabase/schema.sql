@@ -20,7 +20,7 @@ create table if not exists public.profiles (
 create table if not exists public.game_daily_plays (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null references auth.users(id) on delete cascade,
-  game_type text not null check (game_type in ('wordle', 'wordsearch')),
+  game_type text not null check (game_type in ('wordle', 'wordsearch', 'word-dive')),
   played_on date not null,
   created_at timestamptz not null default now(),
   unique (user_id, game_type, played_on)
