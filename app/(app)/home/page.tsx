@@ -37,11 +37,11 @@ const quickLinks: Array<{
   color: string;
   image: StaticImageData;
 }> = [
+  { href: "/grammar", title: "Grammar + Tenses", subtitle: "24 topics", icon: BookOpen, color: "#4FD1FF", image: grammarArt },
   { href: "/words", title: "Words", subtitle: "7 categories", icon: BookOpenText, color: "#00E5FF", image: wordsArt },
   { href: "/idioms", title: "Idioms", subtitle: "7 topics", icon: Lightbulb, color: "#F472B6", image: idiomsArt },
   { href: "/phrasal-verbs", title: "Phrasal verbs", subtitle: "4 topics", icon: Rocket, color: "#A855F7", image: phverbsArt },
   { href: "/sentences", title: "Sentences", subtitle: "A1 to C2", icon: MessageCircleMore, color: "#34D399", image: sentencesArt },
-  { href: "/grammar", title: "Grammar + Tenses", subtitle: "24 topics", icon: BookOpen, color: "#4FD1FF", image: grammarArt },
   { href: "/games", title: "Games", subtitle: "Wordle & more", icon: Gamepad2, color: "#FFD93D", image: gamesArt },
 ];
 
