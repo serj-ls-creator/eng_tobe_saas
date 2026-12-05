@@ -113,16 +113,21 @@ const MANUAL_MISTAKES: Record<string, Record<string, LessonMistake[]>> = {
   },
 };
 
+function capitalizeSentence(value: string): string {
+  return value.replace(/^([a-z])/, (_, char: string) => char.toUpperCase());
+}
+
 function cleanSentence(value: string): string {
-  return value
+  const cleaned = value
     .replace(/^Not:\s*/i, "")
     .replace(/\s+\([^)]*\)\s*$/, "")
     .trim();
+  return capitalizeSentence(cleaned);
 }
 
 const SENTENCE_CONTEXT_SUBJECTS = [
-  "Anna", "Ben", "Chloe", "Daniel", "Emma", "Liam", "Mia", "Noah", "our teacher", "a student",
-  "the manager", "my cousin", "our guide", "the new student", "one classmate"
+  "Anna", "Ben", "Chloe", "Daniel", "Emma", "Liam", "Mia", "Noah", "Our teacher", "A student",
+  "The manager", "My cousin", "Our guide", "The new student", "One classmate"
 ];
 const SENTENCE_CONTEXT_ACTIONS = [
   "wrote this sentence in a message", "read this sentence aloud in class", "put this sentence on the board",
@@ -217,7 +222,7 @@ function buildArticleLevels(): MistakeLevel[] {
       }
       const options: MistakeOption[] = [
         ...distractors.map((text) => ({ text, incorrect: false })),
-        { text: wrong, incorrect: true, correction: correct, explanation: item.explanation },
+        { text: wrong, incorrect: true, correction: cleanSentence(correct), explanation: item.explanation },
       ];
       const uniqueOptions = options.map((option, optionIndex) => {
         const unique = makeSentenceUnique(option.text, usedSentences, hash(`${item.id}-${levelIndex}-${optionIndex}`));
