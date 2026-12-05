@@ -11,7 +11,7 @@ Modern English learning platform built with Next.js 14 (App Router), featuring i
 - **Idioms** — 7 idiom categories (Food, Weather, Emotional, Body Parts, Animal, Business, Slang) across 3 difficulty levels
 - **Grammar** — 18 grammar sections with interactive rules, exercises, and an integrated search bar above **Adjectives** supporting two modes (**Topic Names** and **Inside Rules**). Includes **Articles** (Rule, Fill-the-gap, Find the Mistake), **Adjective Order** (Rule, Sentence Builder), **Word Order** (Rule, Find the Mistake), dynamic topic lessons/exercises, and a premium **Tenses** section (which displays a `Premium` badge and links to `/store` for non-premium users)
 - **My Vocabulary** — Personal vocabulary builder for authenticated users (`add`, `list`, `settings`, and `learn` with Cards, Multiple Choice, Type the Word, and Unscramble)
-- **Games** — Wordle (4–8 letters), Wordsearch (4–7 letter grids), Memory, and Negotiations (premium dialogue quests)
+- **Games** — Wordle (4–8 letters), Wordsearch (4–7 letter grids), Memory, Word Dive (Dive into English vocabulary clues) and Negotiations (premium dialogue quests)
 
 ### Learning Mechanics & Gamification
 - **Interactive Activities** — Cards (3D flip), Multiple Choice, Synonym Pair, Fill the Blanks / Fill the Gap, Find the Mistake, Sentence Builder, Letter Hunt, Word Check, Unscramble, Level Match, Error Hunt, Listen & Pick, Sentence Pairs, and Type the Word
