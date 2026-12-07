@@ -75,6 +75,26 @@ export default function RootLayout({
             });`}
         </Script>
 
+        {process.env.NODE_ENV !== "production" ? (
+          <Script id="dev-service-worker-cleanup" strategy="beforeInteractive">
+            {`if ("serviceWorker" in navigator) {
+              const cleanupKey = "english-to-be-dev-sw-cleanups";
+              const cleanupCount = Number(sessionStorage.getItem(cleanupKey) || "0");
+              (async () => {
+                const registrations = await navigator.serviceWorker.getRegistrations();
+                const hadController = Boolean(navigator.serviceWorker.controller);
+                if (!registrations.length && !hadController) return;
+                await Promise.all(registrations.map((registration) => registration.unregister()));
+                await caches.delete("english-to-be-v1");
+                if (hadController && cleanupCount < 2) {
+                  sessionStorage.setItem(cleanupKey, String(cleanupCount + 1));
+                  window.location.reload();
+                }
+              })().catch(() => {});
+            }`}
+          </Script>
+        ) : null}
+
         {/* Google Analytics */}
         <Script
           async

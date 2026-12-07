@@ -339,7 +339,7 @@ export default function WordleGamePage({ params }: PageProps) {
           : 'w-8 h-8';
 
   return (
-    <div className="min-h-screen bg-black text-white flex flex-col">
+    <div className="wordle-game min-h-screen bg-black text-white flex flex-col">
       <TopBar points={points} />
 
       <div className="flex-1 flex flex-col items-center px-4 py-4 max-w-lg mx-auto w-full">
@@ -423,7 +423,7 @@ export default function WordleGamePage({ params }: PageProps) {
                 <button
                   key={key}
                   onClick={() => handleKey(key)}
-                  className={getKeyStyle(key)}
+                  className={`${getKeyStyle(key)} wordle-key`}
                 >
                   {key}
                 </button>

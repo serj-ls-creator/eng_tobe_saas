@@ -66,7 +66,7 @@ export function StreakBar({ isLoggedIn = false, className }: StreakBarProps) {
   });
 
   return (
-    <GlowBorder className={className}>
+    <GlowBorder className={className} innerClassName="light-theme-panel">
       {/* Day circles */}
       <div className="mb-4 flex items-center justify-between">
         {days.map((day, index) => (

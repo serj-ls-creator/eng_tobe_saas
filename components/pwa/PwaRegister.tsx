@@ -8,6 +8,16 @@ export function PwaRegister() {
       return;
     }
 
+    if (process.env.NODE_ENV !== "production") {
+      const cleanDevelopmentCache = async () => {
+        const registrations = await navigator.serviceWorker.getRegistrations();
+        await Promise.all(registrations.map((registration) => registration.unregister()));
+        await caches.delete("english-to-be-v1");
+      };
+      void cleanDevelopmentCache().catch(() => {});
+      return;
+    }
+
     const registerWorker = async () => {
       try {
         await navigator.serviceWorker.register("/sw.js", {

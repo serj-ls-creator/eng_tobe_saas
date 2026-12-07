@@ -109,7 +109,7 @@ export function WordOfDayCard({
       {/* Hidden link for navigation without router.push */}
       <a ref={linkRef} className="hidden" />
 
-      <GlowBorder innerClassName="hover:opacity-90 transition-opacity">
+      <GlowBorder innerClassName="light-theme-panel hover:opacity-90 transition-opacity">
         <div>
           <Link href="/words" className="mb-1.5 block text-xs font-medium uppercase tracking-wider text-cyan-400">
             {title}

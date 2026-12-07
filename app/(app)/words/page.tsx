@@ -9,6 +9,7 @@ import { isPremium } from "@/lib/isPremium";
 import { getLearningProgressSnapshot } from "@/lib/learning-progress";
 import { createPageMetadata } from "@/lib/metadata";
 import wordsArt from "@/data/pic/words.png";
+import wordsLightArt from "@/data/pic/light/words.png";
 
 export const dynamic = 'force-dynamic';
 
@@ -40,8 +41,9 @@ export default async function WordsPage() {
             alt=""
             aria-hidden="true"
             draggable={false}
-            className="pointer-events-none absolute right-0 top-1/2 w-[60%] -translate-y-1/2 select-none opacity-80"
+            className="section-hero-art-dark pointer-events-none absolute right-0 top-1/2 w-[60%] -translate-y-1/2 select-none opacity-80"
           />
+          <Image src={wordsLightArt} alt="" aria-hidden="true" draggable={false} className="section-hero-art-light pointer-events-none absolute right-0 top-1/2 w-[60%] -translate-y-1/2 select-none object-contain opacity-70" />
           <div className="relative z-10 mb-2 flex items-center gap-1.5">
             <span className="h-1.5 w-1.5 rounded-full bg-theme" aria-hidden="true" />
             <span className="text-xs font-medium text-zinc-400">Practice</span>

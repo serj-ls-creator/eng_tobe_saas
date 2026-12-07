@@ -166,7 +166,7 @@ export default async function RecallPage() {
   return (
     <>
       <TopBar title="Recall" />
-      <div className="content-shell">
+      <div className="content-shell recall-view">
         <div className="mb-4">
           <Link
             href="/home"
@@ -196,11 +196,11 @@ export default async function RecallPage() {
             {(Object.keys(SECTION_TITLES) as RecallSection[]).map((section) => (
               <section key={section}>
                 <details className="group" open={false}>
-                  <summary className="mb-3 flex cursor-pointer list-none items-center justify-between rounded-2xl border border-zinc-600 bg-zinc-800/80 px-4 py-3">
-                    <h2 className="text-lg font-semibold text-white">{SECTION_TITLES[section]}</h2>
+                  <summary className="mb-3 flex cursor-pointer list-none items-center justify-between rounded-2xl border px-4 py-3" style={{ backgroundColor: "var(--recall-section-background)", borderColor: "var(--recall-section-border)" }}>
+                    <h2 className="recall-section-title text-lg font-semibold" style={{ color: "var(--color-foreground)" }}>{SECTION_TITLES[section]}</h2>
                     <div className="flex items-center gap-3">
-                      <span className="text-xs text-zinc-300">{recall.sections[section].length} due</span>
-                      <span className="text-xs text-zinc-300 transition-transform group-open:rotate-180">⌄</span>
+                      <span className="text-xs" style={{ color: "var(--color-muted)" }}>{recall.sections[section].length} due</span>
+                      <span className="text-xs transition-transform group-open:rotate-180" style={{ color: "var(--color-muted)" }}>⌄</span>
                     </div>
                   </summary>
 

@@ -8,6 +8,7 @@ import { getLearningProgressSnapshot } from "@/lib/learning-progress";
 import { isPremium } from "@/lib/isPremium";
 import { createPageMetadata } from "@/lib/metadata";
 import grammarArt from "@/data/pic/grammar.png";
+import grammarLightArt from "@/data/pic/light/grammar.png";
 
 export const dynamic = 'force-dynamic';
 
@@ -39,8 +40,9 @@ export default async function GrammarPage() {
             alt=""
             aria-hidden="true"
             draggable={false}
-            className="pointer-events-none absolute right-0 top-1/2 w-[60%] -translate-y-1/2 select-none opacity-80"
+            className="section-hero-art-dark pointer-events-none absolute right-0 top-1/2 w-[60%] -translate-y-1/2 select-none opacity-80"
           />
+          <Image src={grammarLightArt} alt="" aria-hidden="true" draggable={false} className="section-hero-art-light pointer-events-none absolute right-0 top-1/2 w-[60%] -translate-y-1/2 select-none object-contain opacity-70" />
           <div className="relative z-10 mb-2 text-[10px] uppercase tracking-[0.28em] text-theme">Practice</div>
           <h1 className="relative z-10 mb-2 text-3xl font-black text-white">Grammar</h1>
           <p className="relative z-10 max-w-md text-sm leading-6 text-zinc-200">

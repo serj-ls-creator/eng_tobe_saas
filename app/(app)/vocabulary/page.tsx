@@ -202,7 +202,7 @@ export default function VocabularyHubPage() {
         </div>
 
         {/* Progress Card */}
-        <Card className="fade-up fade-up-d4 mb-4 border-white/10 bg-zinc-900/90 p-4">
+        <Card className="vocabulary-progress-card fade-up fade-up-d4 mb-4 border-white/10 bg-zinc-900/90 p-4">
           <div className="flex items-center justify-between mb-1">
             <div className="text-sm font-bold text-white">Your progress</div>
             <span className="text-xs font-semibold text-emerald-400">
@@ -222,18 +222,18 @@ export default function VocabularyHubPage() {
           </div>
 
           {/* Stats Grid */}
-          <div className="grid grid-cols-3 gap-2">
+          <div className="vocabulary-progress-stats grid grid-cols-3 gap-2">
             <div className="rounded-xl bg-zinc-800/70 p-2.5 text-center">
               <div className="text-base font-extrabold text-emerald-400">{learnedCount}</div>
-              <div className="text-[10px] text-zinc-400 mt-0.5 font-medium">Learned</div>
+              <div className="vocabulary-progress-label text-[10px] text-zinc-400 mt-0.5 font-medium">Learned</div>
             </div>
             <div className="rounded-xl bg-zinc-800/70 p-2.5 text-center">
               <div className="text-base font-extrabold text-amber-400">{learningCount}</div>
-              <div className="text-[10px] text-zinc-400 mt-0.5 font-medium">Learning</div>
+              <div className="vocabulary-progress-label text-[10px] text-zinc-400 mt-0.5 font-medium">Learning</div>
             </div>
             <div className="rounded-xl bg-zinc-800/70 p-2.5 text-center">
               <div className="text-base font-extrabold text-white">{totalWords}</div>
-              <div className="text-[10px] text-zinc-400 mt-0.5 font-medium">Total</div>
+              <div className="vocabulary-progress-label text-[10px] text-zinc-400 mt-0.5 font-medium">Total</div>
             </div>
           </div>
         </Card>

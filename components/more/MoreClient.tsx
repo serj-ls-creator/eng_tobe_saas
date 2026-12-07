@@ -2,7 +2,8 @@
 
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { User, Users, LogOut, Trash2, Settings, HeadphonesIcon, Mail, Tag, Info, Volume2, VolumeX } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { User, Users, LogOut, Trash2, Settings, HeadphonesIcon, Mail, Tag, Info, Volume2, Sun } from 'lucide-react';
 
 import { Card } from '@/components/ui/card';
 import { useSoundEffects } from '@/hooks/useSoundEffects';
@@ -10,7 +11,28 @@ import { createBrowserClient } from '@supabase/ssr';
 
 export function MoreClient() {
   const { enabled, setEnabled } = useSoundEffects();
+  const [lightTheme, setLightTheme] = useState(false);
   const router = useRouter();
+
+  useEffect(() => {
+    const savedMode = window.localStorage.getItem('app-color-mode');
+    setLightTheme(savedMode === 'light');
+    const syncTheme = (event: Event) => {
+      const mode = (event as CustomEvent<'light' | 'dark'>).detail;
+      if (mode === 'light' || mode === 'dark') setLightTheme(mode === 'light');
+    };
+    window.addEventListener('app-color-mode-change', syncTheme);
+    return () => window.removeEventListener('app-color-mode-change', syncTheme);
+  }, []);
+
+  const toggleTheme = () => {
+    const shellMode = document.querySelector('.app-shell')?.getAttribute('data-color-mode');
+    const nextMode = (shellMode === 'light' || (shellMode !== 'dark' && lightTheme)) ? 'dark' : 'light';
+    window.localStorage.setItem('app-color-mode', nextMode);
+    document.querySelector('.app-shell')?.setAttribute('data-color-mode', nextMode);
+    setLightTheme(nextMode === 'light');
+    window.dispatchEvent(new CustomEvent('app-color-mode-change', { detail: nextMode }));
+  };
 
   const handleSignOut = async () => {
     const supabase = createBrowserClient(
@@ -107,6 +129,27 @@ export function MoreClient() {
         <div>
           <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-zinc-500">Settings</h3>
           <div className="space-y-2">
+            <Card className="p-0">
+              <button
+                type="button"
+                role="switch"
+                aria-checked={lightTheme}
+                aria-label="Light Theme"
+                onClick={toggleTheme}
+                className="flex w-full items-center justify-between rounded-card p-4 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-theme"
+              >
+                <div className="flex items-center gap-3">
+                  <Sun className="h-5 w-5 text-zinc-400" />
+                  <div>
+                    <p className="text-sm font-medium">Light Theme</p>
+                    <p className="text-xs text-zinc-500">Switch between light and dark appearance</p>
+                  </div>
+                </div>
+                <span className={`theme-switch relative h-7 w-12 shrink-0 rounded-full transition-colors ${lightTheme ? 'theme-switch-on' : 'theme-switch-off'}`}>
+                  <span className={`absolute top-1 h-5 w-5 rounded-full bg-white shadow transition-transform ${lightTheme ? 'translate-x-6' : 'translate-x-1'}`} />
+                </span>
+              </button>
+            </Card>
             <Card className="p-4">
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
@@ -130,18 +173,6 @@ export function MoreClient() {
                   </button>
                 </div>
 
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-3">
-                    <VolumeX className="h-5 w-5 text-zinc-400" />
-                    <div>
-                      <p className="text-sm font-medium">Voice Over</p>
-                      <p className="text-xs text-zinc-500">Toggle pronunciation audio</p>
-                    </div>
-                  </div>
-                  <button className="rounded-control bg-card px-3 py-2 text-xs text-zinc-400">
-                    Coming Soon
-                  </button>
-                </div>
               </div>
             </Card>
           </div>

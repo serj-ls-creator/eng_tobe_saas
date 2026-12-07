@@ -283,7 +283,7 @@ function VocabularyCardsContent() {
                 >
                   {/* Front Side */}
                   <div
-                    className="absolute inset-0 rounded-[28px] border border-cyan-400/20 bg-gradient-to-br from-slate-900 via-zinc-900 to-zinc-950 p-6 flex flex-col justify-between shadow-xl"
+                    className="flip-card-face absolute inset-0 rounded-[28px] border border-cyan-400/20 bg-gradient-to-br from-slate-900 via-zinc-900 to-zinc-950 p-6 flex flex-col justify-between shadow-xl"
                     style={{
                       backfaceVisibility: "hidden",
                     }}
@@ -346,7 +346,7 @@ function VocabularyCardsContent() {
 
                   {/* Back Side */}
                   <div
-                    className="absolute inset-0 rounded-[28px] border border-purple-400/30 bg-gradient-to-br from-slate-900 via-purple-950/40 to-zinc-950 p-6 flex flex-col justify-between shadow-xl"
+                    className="flip-card-face absolute inset-0 rounded-[28px] border border-purple-400/30 bg-gradient-to-br from-slate-900 via-purple-950/40 to-zinc-950 p-6 flex flex-col justify-between shadow-xl"
                     style={{
                       backfaceVisibility: "hidden",
                       transform: "rotateY(180deg)",

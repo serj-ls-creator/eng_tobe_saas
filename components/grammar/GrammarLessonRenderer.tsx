@@ -12,7 +12,7 @@ export function GrammarLessonRenderer({ lesson }: { lesson: GrammarLesson }) {
   return (
     <div className="space-y-4">
       {lesson.blocks.map((block, index) => <LessonCard key={`${block.type}-${index}`} block={block} index={index} />)}
-      <div className="rounded-2xl border border-[#262b38] bg-[linear-gradient(135deg,_rgba(79,209,255,0.10),_rgba(244,114,182,0.10))] px-4 py-[14px]">
+      <div className="grammar-review-panel rounded-2xl border border-[#262b38] bg-[linear-gradient(135deg,_rgba(79,209,255,0.10),_rgba(244,114,182,0.10))] px-4 py-[14px]">
         <h2 className="mb-2 text-[13px] font-bold text-[#eef0f5]">Quick review</h2>
         <ul className="list-disc space-y-1 pl-5 text-[13px] leading-6 text-[#8b93a5]">
           {lesson.review.map((item) => <li key={item}>{item}</li>)}

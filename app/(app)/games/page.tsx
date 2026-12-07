@@ -7,6 +7,7 @@ import { GAME_CATS } from "@/constants/categories";
 import { isPremium } from "@/lib/isPremium";
 import { createPageMetadata } from "@/lib/metadata";
 import gamesArt from "@/data/pic/games.png";
+import gamesLightArt from "@/data/pic/light/games.png";
 
 export const metadata: Metadata = createPageMetadata({
   title: "Fun English Games and Word Practice",
@@ -35,8 +36,9 @@ export default async function GamesPage() {
             alt=""
             aria-hidden="true"
             draggable={false}
-            className="pointer-events-none absolute right-0 top-1/2 w-[60%] -translate-y-1/2 select-none opacity-80"
+            className="section-hero-art-dark pointer-events-none absolute right-0 top-1/2 w-[60%] -translate-y-1/2 select-none opacity-80"
           />
+          <Image src={gamesLightArt} alt="" aria-hidden="true" draggable={false} className="section-hero-art-light pointer-events-none absolute right-0 top-1/2 w-[60%] -translate-y-1/2 select-none object-contain opacity-70" />
           <div className="relative z-10 mb-2 text-[10px] uppercase tracking-[0.28em] text-cyan-300">Practice</div>
           <h1 className="relative z-10 mb-2 text-3xl font-black text-white">Games</h1>
           <p className="relative z-10 max-w-md text-sm leading-6 text-zinc-200">

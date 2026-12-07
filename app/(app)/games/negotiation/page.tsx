@@ -19,17 +19,17 @@ export default async function NegotiationPage() {
   return (
     <>
       <TopBar title="Negotiation" />
-      <div className="content-shell pb-8">
+      <div className="content-shell negotiation-game pb-8">
         <div className="mb-4">
           <Link href="/games" className="text-xs text-zinc-500 transition-colors hover:text-zinc-300">
             ← Back to Games
           </Link>
         </div>
 
-        <div className="mb-6 rounded-[28px] border border-yellow-400/20 bg-[radial-gradient(circle_at_top_right,_rgba(250,204,21,0.20),_transparent_35%),radial-gradient(circle_at_bottom_left,_rgba(34,211,238,0.18),_transparent_40%),linear-gradient(180deg,_rgba(15,23,42,0.96),_rgba(2,6,23,0.96))] p-5">
+        <div className="negotiation-dark-panel mb-6 rounded-[28px] border border-yellow-400/20 bg-[radial-gradient(circle_at_top_right,_rgba(250,204,21,0.20),_transparent_35%),radial-gradient(circle_at_bottom_left,_rgba(34,211,238,0.18),_transparent_40%),linear-gradient(180deg,_rgba(15,23,42,0.96),_rgba(2,6,23,0.96))] p-5">
           <div className="mb-3 flex items-center gap-2 text-yellow-200">
             <Crown className="h-4 w-4" />
-            <span className="text-xs font-semibold uppercase tracking-[0.24em]">Quest Selection</span>
+            <span className="negotiation-quest-label text-xs font-semibold uppercase tracking-[0.24em]">Quest Selection</span>
           </div>
           <h1 className="mb-2 text-3xl font-black text-white">Negotiation</h1>
           <p className="max-w-md text-sm leading-6 text-zinc-200">
@@ -38,7 +38,7 @@ export default async function NegotiationPage() {
         </div>
 
         <Link href={`/games/negotiation/${quest.id}`}>
-          <Card className="overflow-hidden rounded-[28px] border border-cyan-400/20 bg-[linear-gradient(135deg,rgba(34,211,238,0.16),rgba(250,204,21,0.10),rgba(255,255,255,0.05))] p-5 transition-all hover:border-cyan-300/40 hover:shadow-[0_0_30px_rgba(34,211,238,0.12)]">
+          <Card className="negotiation-selection-card overflow-hidden rounded-[28px] border border-cyan-400/20 bg-[linear-gradient(135deg,rgba(34,211,238,0.16),rgba(250,204,21,0.10),rgba(255,255,255,0.05))] p-5 transition-all hover:border-cyan-300/40 hover:shadow-[0_0_30px_rgba(34,211,238,0.12)]">
             <div className="mb-4 flex items-start justify-between gap-4">
               <div>
                 <div className="mb-2 flex items-center gap-2 text-cyan-300">

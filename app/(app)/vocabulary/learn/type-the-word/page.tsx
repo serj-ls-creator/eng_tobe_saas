@@ -298,7 +298,7 @@ function VocabularyTypeWordContent() {
             </div>
 
             {/* Clue Prompt Card */}
-            <Card className="mb-5 relative overflow-hidden border border-pink-400/25 bg-gradient-to-br from-pink-950/30 via-zinc-900/90 to-zinc-950 p-5 shadow-xl">
+            <Card className="vocabulary-typeword-clue mb-5 relative overflow-hidden border border-pink-400/25 bg-gradient-to-br from-pink-950/30 via-zinc-900/90 to-zinc-950 p-5 shadow-xl">
               <div className="flex items-center justify-between mb-2">
                 <span className="text-[10px] font-extrabold uppercase tracking-widest text-pink-400">
                   Clue & Meaning
@@ -364,13 +364,14 @@ function VocabularyTypeWordContent() {
             <div className="mb-5">
               <div className="relative max-w-sm mx-auto">
                 <div
-                  className={`flex h-14 w-full items-center justify-center rounded-2xl border-2 px-4 transition-all duration-200 ${
+                  className={`vocabulary-typeword-answer flex h-14 w-full items-center justify-center rounded-2xl border-2 px-4 transition-all duration-200 ${
                     answerState === "correct"
                       ? "border-emerald-500 bg-emerald-500/20 text-emerald-300 shadow-lg shadow-emerald-500/25 ring-2 ring-emerald-500/40"
                       : answerState === "wrong"
                       ? "border-rose-500 bg-rose-500/20 text-rose-300 shadow-lg shadow-rose-500/25 ring-2 ring-rose-500/40 animate-pulse"
                       : "border-white/15 bg-zinc-900/90 text-white focus-within:border-pink-400/80 focus-within:shadow-md focus-within:shadow-pink-500/10"
                   }`}
+                  data-answer-state={answerState}
                 >
                   <span className="text-xl sm:text-2xl font-black uppercase tracking-wider select-none text-center">
                     {typedValue ? typedValue : (
@@ -415,7 +416,7 @@ function VocabularyTypeWordContent() {
                           type="button"
                           disabled={answerState !== "idle"}
                           onClick={() => handleKey(key)}
-                          className={keyClasses}
+                          className={`${keyClasses} ${isBack ? "type-word-special-key" : !isEnter ? "type-word-letter-key" : ""}`}
                         >
                           {key}
                         </button>

@@ -183,7 +183,7 @@ function VocabularyMultipleChoiceContent() {
               <div className="mb-1.5 flex items-center justify-between"><span className="text-xs font-medium text-zinc-400">Progress</span><span className="text-xs font-bold text-emerald-400">{currentIndex + 1} / {practiceWords.length}</span></div>
               <Progress value={((currentIndex + 1) / practiceWords.length) * 100} className="h-2 bg-zinc-800" />
             </div>
-            <Card className="relative mb-6 overflow-hidden border border-emerald-400/25 bg-gradient-to-br from-emerald-950/30 via-zinc-900/90 to-zinc-950 p-5 shadow-xl">
+            <Card className="vocabulary-mc-clue relative mb-6 overflow-hidden border border-emerald-400/25 bg-gradient-to-br from-emerald-950/30 via-zinc-900/90 to-zinc-950 p-5 shadow-xl">
               <div className="mb-2 flex items-center justify-between">
                 <span className="text-[10px] font-extrabold uppercase tracking-widest text-emerald-400">Clue &amp; Meaning</span>
                 {settings.showAudio && <StrictEnglishTTS text={currentWord.word} />}

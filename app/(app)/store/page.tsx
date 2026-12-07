@@ -30,9 +30,7 @@ export default async function StorePage() {
           </Link>
         </div>
 
-        <div className="text-center mb-8">
-          <h1 className="text-2xl font-bold text-white mb-1">Store</h1>
-        </div>
+        <h1 className="mb-6 text-3xl font-bold text-foreground">Store</h1>
 
         <StorePremiumCard
           points={points}

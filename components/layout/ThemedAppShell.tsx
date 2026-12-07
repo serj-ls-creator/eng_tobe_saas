@@ -3,6 +3,9 @@
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 import { BottomNav } from "@/components/layout/BottomNav";
+import { useEffect, useState } from "react";
+
+type AppColorMode = "dark" | "light";
 
 const routeThemes: Array<[string, string]> = [
   ["/vocabulary", "vocabulary"],
@@ -32,9 +35,28 @@ function getRouteTheme(pathname: string) {
 
 export function ThemedAppShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
+  const [mode, setMode] = useState<AppColorMode>("dark");
+
+  useEffect(() => {
+    const readStoredMode = () => {
+      const storedMode = window.localStorage.getItem("app-color-mode");
+      if (storedMode === "light" || storedMode === "dark") setMode(storedMode);
+    };
+    const onThemeChange = (event: Event) => {
+      const nextMode = (event as CustomEvent<AppColorMode>).detail;
+      if (nextMode === "light" || nextMode === "dark") setMode(nextMode);
+    };
+    readStoredMode();
+    window.addEventListener("app-color-mode-change", onThemeChange);
+    window.addEventListener("storage", readStoredMode);
+    return () => {
+      window.removeEventListener("app-color-mode-change", onThemeChange);
+      window.removeEventListener("storage", readStoredMode);
+    };
+  }, []);
 
   return (
-    <div className="app-shell" data-theme={getRouteTheme(pathname)}>
+    <div className="app-shell" data-theme={getRouteTheme(pathname)} data-color-mode={mode}>
       <main className="flex-1">{children}</main>
       <BottomNav />
     </div>

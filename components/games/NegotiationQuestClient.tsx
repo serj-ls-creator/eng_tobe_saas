@@ -124,14 +124,14 @@ export function NegotiationQuestClient({ quest }: NegotiationQuestClientProps) {
         }
       `}</style>
       <TopBar points={points} />
-      <div className="content-shell pb-8">
+      <div className="content-shell negotiation-game pb-8">
         <div className="mb-4">
           <Link href="/games/negotiation" className="text-xs text-zinc-500 transition-colors hover:text-zinc-300">
             ← Back to Quests
           </Link>
         </div>
 
-        <div className="relative mb-6 overflow-hidden rounded-[28px] border border-cyan-400/20 bg-[radial-gradient(circle_at_top_left,_rgba(34,211,238,0.22),_transparent_40%),radial-gradient(circle_at_bottom_right,_rgba(250,204,21,0.18),_transparent_35%),linear-gradient(180deg,_rgba(15,23,42,0.95),_rgba(2,6,23,0.96))] p-5">
+        <div className="negotiation-dark-panel relative mb-6 overflow-hidden rounded-[28px] border border-cyan-400/20 bg-[radial-gradient(circle_at_top_left,_rgba(34,211,238,0.22),_transparent_40%),radial-gradient(circle_at_bottom_right,_rgba(250,204,21,0.18),_transparent_35%),linear-gradient(180deg,_rgba(15,23,42,0.95),_rgba(2,6,23,0.96))] p-5">
           <div className="absolute inset-y-0 right-0 w-24 bg-[linear-gradient(180deg,rgba(255,255,255,0.08),transparent)] blur-2xl" />
           <div className="relative">
             <div className="mb-3 flex items-center gap-2 text-cyan-300">
@@ -176,7 +176,7 @@ export function NegotiationQuestClient({ quest }: NegotiationQuestClientProps) {
                     <p className="text-sm leading-6 text-zinc-100">{node.text}</p>
                   </Card>
                   {choice && (
-                    <div className="ml-10 rounded-[22px] border border-cyan-400/20 bg-cyan-400/10 px-4 py-3 text-sm leading-6 text-cyan-50">
+                    <div className="negotiation-transcript-choice ml-10 rounded-[22px] border border-cyan-400/20 bg-cyan-400/10 px-4 py-3 text-sm leading-6 text-cyan-50">
                       <span className="mb-1 block text-[10px] font-semibold uppercase tracking-[0.24em] text-cyan-300">
                         You
                       </span>
@@ -190,7 +190,7 @@ export function NegotiationQuestClient({ quest }: NegotiationQuestClientProps) {
         )}
 
         <div ref={activeNodeRef} style={{ scrollMarginTop: '84px' }}>
-          <Card className="mb-5 overflow-hidden rounded-[28px] border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.08),rgba(255,255,255,0.04))]">
+          <Card className="negotiation-dialog-card mb-5 overflow-hidden rounded-[28px] border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.08),rgba(255,255,255,0.04))]">
           {currentNode.scene && (
             <div className="border-b border-white/8 bg-white/[0.04] px-5 py-4 text-sm leading-6 text-zinc-300">
               {currentNode.scene}
@@ -206,7 +206,7 @@ export function NegotiationQuestClient({ quest }: NegotiationQuestClientProps) {
         </div>
 
         {currentNode.hint && !ending && (
-          <div className="mb-5">
+          <div className="negotiation-hint mb-5">
             <button
               onClick={() => setShowHint((prev) => !prev)}
               className="flex w-full items-center justify-between rounded-[22px] border border-yellow-400/25 bg-yellow-400/10 px-4 py-3 text-left transition-colors hover:bg-yellow-400/15"
@@ -229,7 +229,7 @@ export function NegotiationQuestClient({ quest }: NegotiationQuestClientProps) {
               <button
                 key={choice.id}
                 onClick={() => choose(choice)}
-                className={`fade-up fade-up-d${Math.min(index + 1, 5)} w-full rounded-[24px] border px-5 py-4 text-left transition-all hover:scale-[1.01] hover:border-cyan-300/60 hover:shadow-[0_0_28px_rgba(34,211,238,0.14)]`}
+                className={`negotiation-choice-card fade-up fade-up-d${Math.min(index + 1, 5)} w-full rounded-[24px] border px-5 py-4 text-left transition-all hover:scale-[1.01] hover:border-cyan-300/60 hover:shadow-[0_0_28px_rgba(34,211,238,0.14)]`}
                 style={{
                   borderColor: 'rgba(34, 211, 238, 0.28)',
                   background: 'linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%)',
@@ -238,7 +238,7 @@ export function NegotiationQuestClient({ quest }: NegotiationQuestClientProps) {
                   boxShadow: '0 0 22px rgba(34, 211, 238, 0.08)',
                 }}
               >
-                <div className="text-sm leading-6 text-zinc-100">{choice.text}</div>
+                <div className="negotiation-choice-copy text-sm leading-6 text-zinc-100">{choice.text}</div>
               </button>
             ))}
           </div>

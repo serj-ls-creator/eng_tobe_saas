@@ -301,14 +301,14 @@ export default function WordCheckPage({ params }: PageProps) {
           <button
             onClick={() => handleAnswer(true)}
             disabled={revealState !== 'idle'}
-            className="flex-1 bg-cyan-400 hover:bg-cyan-500 disabled:bg-slate-900 disabled:text-slate-600 text-black font-semibold py-3 px-6 rounded-xl transition-colors"
+            className="word-check-correct flex-1 bg-cyan-400 hover:bg-cyan-500 disabled:bg-slate-900 disabled:text-slate-600 text-black font-semibold py-3 px-6 rounded-xl transition-colors"
           >
             Correct
           </button>
           <button
             onClick={() => handleAnswer(false)}
             disabled={revealState !== 'idle'}
-            className="flex-1 bg-slate-800 hover:bg-slate-700 disabled:bg-slate-900 disabled:text-slate-600 text-white font-medium py-3 px-6 rounded-xl transition-colors"
+            className="word-check-incorrect flex-1 bg-slate-800 hover:bg-slate-700 disabled:bg-slate-900 disabled:text-slate-600 text-white font-medium py-3 px-6 rounded-xl transition-colors"
           >
             Incorrect
           </button>

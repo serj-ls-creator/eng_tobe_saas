@@ -111,7 +111,7 @@ export function WordDiveGame() {
   return (
     <>
       <TopBar points={points} />
-      <main className="content-shell activity-shell">
+      <main className="content-shell activity-shell word-dive-game">
         <div className="mb-5">
           <Link href="/games" className="text-xs text-zinc-500 transition-colors hover:text-zinc-300">← Back to Games</Link>
         </div>
@@ -152,13 +152,13 @@ export function WordDiveGame() {
             </div>
           </div>
         ) : currentQuestion ? (
-          <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-5">
-            <div className="mb-4 flex items-center justify-between text-xs text-zinc-400">
+          <div className="word-dive-question-card rounded-2xl border border-white/10 bg-white/[0.04] p-5">
+            <div className="word-dive-progress mb-4 flex items-center justify-between text-xs text-zinc-400">
               <span>Question {index + 1} of {ROUND_SIZE}</span><span>{score} correct</span>
             </div>
             <div className="mb-5 h-1.5 overflow-hidden rounded-full bg-white/10"><div className="h-full bg-theme transition-all" style={{ width: `${(progress / ROUND_SIZE) * 100}%` }} /></div>
             <div className="mb-3 inline-flex rounded-full bg-theme-soft px-3 py-1 text-xs font-semibold text-theme">{currentQuestion.label}</div>
-            <h2 className="mb-5 text-lg font-semibold leading-7 text-white">{currentQuestion.prompt}</h2>
+            <h2 className="word-dive-prompt mb-5 text-lg font-semibold leading-7 text-white">{currentQuestion.prompt}</h2>
             <form onSubmit={(event) => { event.preventDefault(); handleSubmit(); }}>
               <input
                 autoComplete="off"
@@ -168,10 +168,10 @@ export function WordDiveGame() {
                 onChange={(event) => setAnswer(event.target.value)}
                 disabled={answerState !== 'idle'}
                 placeholder="Type your answer"
-                className="mb-3 w-full rounded-xl border border-white/10 bg-slate-950/70 px-4 py-3 text-base text-white placeholder:text-zinc-600 focus:border-theme focus:outline-none focus:ring-2 focus:ring-theme/20 disabled:opacity-70"
+                className="word-dive-answer mb-3 w-full rounded-xl border border-white/10 bg-slate-950/70 px-4 py-3 text-base text-white placeholder:text-zinc-600 focus:border-theme focus:outline-none focus:ring-2 focus:ring-theme/20 disabled:opacity-70"
               />
               {answerState === 'idle' ? (
-                <button type="submit" disabled={!answer.trim()} className="w-full rounded-xl bg-theme px-5 py-3 font-bold text-black transition-opacity disabled:opacity-40">Check answer</button>
+                <button type="submit" disabled={!answer.trim()} className="word-dive-submit w-full rounded-xl bg-theme px-5 py-3 font-bold text-black transition-opacity disabled:opacity-40">Check answer</button>
               ) : (
                 <div className={`mb-4 rounded-xl border p-4 ${answerState === 'correct' ? 'border-emerald-400/30 bg-emerald-400/10' : 'border-rose-400/30 bg-rose-400/10'}`}>
                   <div className={`mb-1 flex items-center gap-2 font-semibold ${answerState === 'correct' ? 'text-emerald-300' : 'text-rose-300'}`}>

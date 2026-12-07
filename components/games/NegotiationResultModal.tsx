@@ -34,7 +34,7 @@ export function NegotiationResultModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
-      <Card className="w-full max-w-md rounded-[28px] border border-white/10 bg-[#0b0f1a]/95 p-7 text-white shadow-[0_20px_80px_rgba(0,0,0,0.45)]">
+      <Card className="negotiation-result-card w-full max-w-md rounded-[28px] border border-white/10 bg-[#0b0f1a]/95 p-7 text-white shadow-[0_20px_80px_rgba(0,0,0,0.45)]">
         <div className="mb-5 flex items-center justify-between gap-3">
           <div className={`rounded-full border px-3 py-1 text-xs font-semibold uppercase tracking-[0.25em] ${accent}`}>
             {ending.shortLabel}

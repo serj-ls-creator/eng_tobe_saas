@@ -8,6 +8,7 @@ import { isPremium } from "@/lib/isPremium";
 import { getLearningProgressSnapshot } from "@/lib/learning-progress";
 import { createPageMetadata } from "@/lib/metadata";
 import sentencesArt from "@/data/pic/sentences.png";
+import sentencesLightArt from "@/data/pic/light/sentences.png";
 
 export const dynamic = 'force-dynamic';
 
@@ -39,8 +40,9 @@ export default async function SentencesPage() {
             alt=""
             aria-hidden="true"
             draggable={false}
-            className="pointer-events-none absolute right-0 top-1/2 w-[60%] -translate-y-1/2 select-none opacity-80"
+            className="section-hero-art-dark pointer-events-none absolute right-0 top-1/2 w-[60%] -translate-y-1/2 select-none opacity-80"
           />
+          <Image src={sentencesLightArt} alt="" aria-hidden="true" draggable={false} className="section-hero-art-light pointer-events-none absolute right-0 top-1/2 w-[60%] -translate-y-1/2 select-none object-contain opacity-70" />
           <div className="relative z-10 mb-2 text-[10px] uppercase tracking-[0.28em] text-cyan-300">Practice</div>
           <h1 className="relative z-10 mb-2 text-3xl font-black text-white">Sentences</h1>
           <p className="relative z-10 max-w-md text-sm leading-6 text-zinc-200">

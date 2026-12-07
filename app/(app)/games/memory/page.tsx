@@ -29,7 +29,7 @@ export default function MemorySetupPage() {
   return (
     <>
       <TopBar points={points} />
-      <div className="content-shell pb-8">
+      <div className="content-shell memory-setup pb-8">
         <div className="mb-4">
           <Link href="/games" className="text-xs text-zinc-500 hover:text-zinc-300 transition-colors">
             ← Back to Games
@@ -64,8 +64,8 @@ export default function MemorySetupPage() {
                   >
                     <Icon className="h-4 w-4" style={{ color }} />
                   </div>
-                  <div className="text-sm font-semibold text-white mb-0.5">{label}</div>
-                  <div className="text-[11px] text-zinc-500">{desc}</div>
+                  <div className={`memory-category-copy text-sm font-semibold mb-0.5 ${active ? '' : 'memory-category-copy-inactive'}`}>{label}</div>
+                  <div className={`memory-category-copy text-[11px] ${active ? '' : 'memory-category-copy-inactive'}`}>{desc}</div>
                 </button>
               );
             })}

@@ -14,7 +14,6 @@ import {
 } from "lucide-react";
 
 import type { StaticImageData } from "next/image";
-
 import { TopBar } from "@/components/layout/TopBar";
 import { Card } from "@/components/ui/card";
 import { StreakBar } from "@/components/ui/StreakBar";
@@ -28,6 +27,12 @@ import phverbsArt from "@/data/pic/phverbs.png";
 import sentencesArt from "@/data/pic/sentences.png";
 import grammarArt from "@/data/pic/grammar.png";
 import gamesArt from "@/data/pic/games.png";
+import wordsLightArt from "@/data/pic/light/words.png";
+import idiomsLightArt from "@/data/pic/light/idioms.png";
+import phverbsLightArt from "@/data/pic/light/phrasalverbs.png";
+import sentencesLightArt from "@/data/pic/light/sentences.png";
+import grammarLightArt from "@/data/pic/light/grammar.png";
+import gamesLightArt from "@/data/pic/light/games.png";
 
 const quickLinks: Array<{
   href: string;
@@ -36,24 +41,22 @@ const quickLinks: Array<{
   icon: typeof BookOpenText;
   color: string;
   image: StaticImageData;
+  lightImage: StaticImageData;
 }> = [
-  { href: "/grammar", title: "Grammar + Tenses", subtitle: "24 topics", icon: BookOpen, color: "#4FD1FF", image: grammarArt },
-  { href: "/words", title: "Words", subtitle: "7 categories", icon: BookOpenText, color: "#00E5FF", image: wordsArt },
-  { href: "/idioms", title: "Idioms", subtitle: "7 topics", icon: Lightbulb, color: "#F472B6", image: idiomsArt },
-  { href: "/phrasal-verbs", title: "Phrasal verbs", subtitle: "4 topics", icon: Rocket, color: "#A855F7", image: phverbsArt },
-  { href: "/sentences", title: "Sentences", subtitle: "A1 to C2", icon: MessageCircleMore, color: "#34D399", image: sentencesArt },
-  { href: "/games", title: "Games", subtitle: "Wordle & more", icon: Gamepad2, color: "#FFD93D", image: gamesArt },
+  { href: "/grammar", title: "Grammar + Tenses", subtitle: "24 topics", icon: BookOpen, color: "#4FD1FF", image: grammarArt, lightImage: grammarLightArt },
+  { href: "/words", title: "Words", subtitle: "7 categories", icon: BookOpenText, color: "#00E5FF", image: wordsArt, lightImage: wordsLightArt },
+  { href: "/idioms", title: "Idioms", subtitle: "7 topics", icon: Lightbulb, color: "#F472B6", image: idiomsArt, lightImage: idiomsLightArt },
+  { href: "/phrasal-verbs", title: "Phrasal verbs", subtitle: "4 topics", icon: Rocket, color: "#A855F7", image: phverbsArt, lightImage: phverbsLightArt },
+  { href: "/sentences", title: "Sentences", subtitle: "A1 to C2", icon: MessageCircleMore, color: "#34D399", image: sentencesArt, lightImage: sentencesLightArt },
+  { href: "/games", title: "Games", subtitle: "Wordle & more", icon: Gamepad2, color: "#FFD93D", image: gamesArt, lightImage: gamesLightArt },
 ];
 
 export default function AppHomePage() {
-  const [mounted, setMounted] = useState(false);
   const [profile, setProfile] = useState<any>(null);
   const [premium, setPremium] = useState(false);
   const [wordOfTheDay, setWordOfTheDay] = useState(getWordOfTheDay());
 
   useEffect(() => {
-    setMounted(true);
-    
     // Fetch profile data
     const fetchProfile = async () => {
       try {
@@ -97,10 +100,6 @@ export default function AppHomePage() {
       document.removeEventListener('visibilitychange', handleVisibilityChange);
     };
   }, []);
-
-  if (!mounted) {
-    return null;
-  }
 
   const streakBlock = (
     <div className="fade-up">
@@ -152,7 +151,14 @@ export default function AppHomePage() {
                           alt=""
                           aria-hidden="true"
                           draggable={false}
-                          className="pointer-events-none absolute right-0 top-1/2 w-[68%] -translate-y-1/2 select-none brightness-[0.8]"
+                          className="home-category-art-dark pointer-events-none absolute right-0 top-1/2 w-[68%] -translate-y-1/2 select-none brightness-[0.8]"
+                        />
+                        <img
+                          src={item.lightImage.src}
+                          alt=""
+                          aria-hidden="true"
+                          draggable={false}
+                          className="home-category-art-light pointer-events-none absolute -right-2 bottom-0 h-[90%] w-[72%] select-none object-contain object-right-bottom"
                         />
                         <div className="relative z-10">
                           <div
@@ -161,8 +167,8 @@ export default function AppHomePage() {
                           >
                             <Icon className="h-4.5 w-4.5" />
                           </div>
-                          <div className="text-sm font-medium text-white">{item.title}</div>
-                          <div className="mt-0.5 text-xs text-zinc-400">{item.subtitle}</div>
+                          <div className="home-category-copy text-sm font-medium">{item.title}</div>
+                          <div className="home-category-copy mt-0.5 text-xs">{item.subtitle}</div>
                         </div>
                       </Card>
                     </Link>
@@ -178,12 +184,12 @@ export default function AppHomePage() {
                         </div>
                         <div className="min-w-0">
                           <div className="flex items-center gap-2">
-                            <span className="text-sm font-medium text-white">My Vocabulary</span>
+                            <span className="home-category-copy text-sm font-medium">My Vocabulary</span>
                             <span className="rounded-full bg-purple-500/15 px-2 py-0.5 text-[10px] font-medium text-purple-300">
                               Personal
                             </span>
                           </div>
-                          <p className="mt-0.5 truncate text-xs text-zinc-400">
+                          <p className="home-category-copy mt-0.5 truncate text-xs">
                             Save custom words, search dictionary & practice
                           </p>
                         </div>

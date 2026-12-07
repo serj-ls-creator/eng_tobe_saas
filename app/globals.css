@@ -16,6 +16,17 @@
   --color-accent-strong: #00c8df;
   --color-accent-foreground: #050505;
   --color-accent-soft: rgba(0, 229, 255, 0.12);
+  --recall-section-background: rgba(39, 39, 42, 0.8);
+  --recall-section-border: #52525b;
+  --recall-tree-depth-0: #101010;
+  --recall-tree-depth-1: #171717;
+  --recall-tree-depth-2: #202020;
+  --recall-tree-depth-3: #18181b;
+  --recall-tree-border: rgba(255, 255, 255, 0.1);
+  --recall-item-background: rgba(255, 255, 255, 0.03);
+  --recall-item-border: rgba(255, 255, 255, 0.08);
+  --recall-icon-background: rgba(34, 211, 238, 0.1);
+  --recall-accent-readable: #22d3ee;
   --radius-card: 1rem;
   --radius-control: 0.75rem;
   --space-page-x: 1rem;
@@ -33,6 +44,36 @@
 .app-shell[data-theme="profile"] { --color-accent: #60a5fa; --color-accent-strong: #3b82f6; --color-accent-soft: rgba(96, 165, 250, 0.12); }
 .app-shell[data-theme="store"] { --color-accent: #fbbf24; --color-accent-strong: #f59e0b; --color-accent-foreground: #171307; --color-accent-soft: rgba(251, 191, 36, 0.12); }
 .app-shell[data-theme="more"] { --color-accent: #a1a1aa; --color-accent-strong: #71717a; --color-accent-soft: rgba(161, 161, 170, 0.12); }
+
+.app-shell[data-color-mode="light"] {
+  color-scheme: light;
+  --color-background: #fafafa;
+  --color-surface: #ffffff;
+  --color-surface-raised: #f4f4f5;
+  --color-border: #dbdbdb;
+  --color-border-subtle: #e8e8e8;
+  --color-surface-hover: rgba(0, 0, 0, 0.04);
+  --color-foreground: #171717;
+  --color-muted: #737373;
+  --recall-section-background: #eaf4f9;
+  --recall-section-border: #bed6e1;
+  --recall-tree-depth-0: #eaf4f9;
+  --recall-tree-depth-1: #fffaf2;
+  --recall-tree-depth-2: #ffffff;
+  --recall-tree-depth-3: #f4f4f5;
+  --recall-tree-border: #d4d4d8;
+  --recall-item-background: #ffffff;
+  --recall-item-border: #d4d4d8;
+  --recall-icon-background: #d7edf6;
+  --recall-accent-readable: #146b8a;
+  background: var(--color-background);
+  color: var(--color-foreground);
+}
+
+body:has(.app-shell[data-color-mode="light"]) {
+  background: #fafafa;
+  color: #171717;
+}
 
 * {
   box-sizing: border-box;
@@ -67,7 +108,417 @@ a {
 @layer components {
   .app-shell {
     @apply mx-auto flex min-h-dvh w-full max-w-shell flex-col;
+    background: var(--color-background);
+    color: var(--color-foreground);
+    transition: background-color 180ms ease, color 180ms ease;
   }
+  .app-shell:not([data-color-mode="light"]) .theme-switch-off { background: #3f3f46; }
+  .app-shell:not([data-color-mode="light"]) .theme-switch-on { background: #4f5bd5; }
+  .app-topbar-counters { margin-right: 0.5rem; }
+  .app-shell[data-color-mode="light"] .wordle-game .wordle-key { color: #fff !important; }
+  .app-shell[data-color-mode="light"] .word-dive-game .word-dive-question-card {
+    background: #fff !important;
+    border-color: #d4d4d8 !important;
+  }
+  .app-shell[data-color-mode="light"] .word-dive-game .word-dive-question-card .word-dive-prompt { color: #171717 !important; }
+  .app-shell[data-color-mode="light"] .word-dive-game .word-dive-progress { color: #737373 !important; }
+  .app-shell[data-color-mode="light"] .word-dive-game .word-dive-answer {
+    background-color: #fff !important;
+    border-color: #a3a3a3 !important;
+    color: #171717 !important;
+    caret-color: #171717;
+  }
+  .app-shell[data-color-mode="light"] .word-dive-game .word-dive-answer::placeholder { color: #737373 !important; }
+  .app-shell[data-color-mode="light"] .word-dive-game .word-dive-answer:disabled { opacity: 1 !important; }
+  .app-shell[data-color-mode="light"] .word-dive-game .word-dive-submit:disabled {
+    background: #f2cf61 !important;
+    color: #171717 !important;
+    opacity: 0.8 !important;
+  }
+  .app-shell[data-color-mode="light"] .memory-setup .memory-category-copy-inactive { color: #fff !important; }
+  .app-shell[data-color-mode="light"] .negotiation-game .negotiation-dark-panel .text-white,
+  .app-shell[data-color-mode="light"] .negotiation-game .negotiation-dark-panel .text-zinc-100,
+  .app-shell[data-color-mode="light"] .negotiation-game .negotiation-dark-panel .text-zinc-200,
+  .app-shell[data-color-mode="light"] .negotiation-game .negotiation-dark-panel .text-zinc-300 { color: #f8fafc !important; }
+  .app-shell[data-color-mode="light"] .negotiation-game .negotiation-dark-panel .text-zinc-400,
+  .app-shell[data-color-mode="light"] .negotiation-game .negotiation-dark-panel .text-zinc-500 { color: #d4d4d8 !important; }
+  .app-shell[data-color-mode="light"] .negotiation-game .negotiation-quest-label { color: #fff !important; }
+  .app-shell[data-color-mode="light"] .negotiation-game .negotiation-hint .text-yellow-200,
+  .app-shell[data-color-mode="light"] .negotiation-game .negotiation-hint .text-yellow-50 { color: #171717 !important; }
+  .app-shell[data-color-mode="light"] .negotiation-game .negotiation-selection-card,
+  .app-shell[data-color-mode="light"] .negotiation-game .negotiation-dialog-card {
+    background: #fff !important;
+    border-color: #d4d4d8 !important;
+  }
+  .app-shell[data-color-mode="light"] .negotiation-game .negotiation-selection-card .text-white,
+  .app-shell[data-color-mode="light"] .negotiation-game .negotiation-selection-card .text-zinc-200,
+  .app-shell[data-color-mode="light"] .negotiation-game .negotiation-dialog-card .text-white,
+  .app-shell[data-color-mode="light"] .negotiation-game .negotiation-dialog-card .text-zinc-100,
+  .app-shell[data-color-mode="light"] .negotiation-game .negotiation-dialog-card .text-zinc-300 { color: #171717 !important; }
+  .app-shell[data-color-mode="light"] .negotiation-game .negotiation-selection-card .text-zinc-400,
+  .app-shell[data-color-mode="light"] .negotiation-game .negotiation-selection-card .text-zinc-500,
+  .app-shell[data-color-mode="light"] .negotiation-game .negotiation-dialog-card .text-zinc-400,
+  .app-shell[data-color-mode="light"] .negotiation-game .negotiation-dialog-card .text-zinc-500 { color: #525252 !important; }
+  .app-shell[data-color-mode="light"] .negotiation-game .negotiation-selection-card .text-cyan-300 { color: #146b8a !important; }
+  .app-shell[data-color-mode="light"] .negotiation-game .negotiation-selection-card .text-yellow-300 { color: #946200 !important; }
+  .app-shell[data-color-mode="light"] .negotiation-game .negotiation-choice-copy { color: #fff !important; }
+  .app-shell[data-color-mode="light"] .negotiation-game .negotiation-transcript-choice {
+    background: #e0f2fe !important;
+    color: #164e63 !important;
+  }
+  .app-shell[data-color-mode="light"] .negotiation-result-card,
+  .app-shell[data-color-mode="light"] .negotiation-result-card .text-white { color: #f8fafc !important; }
+  .app-shell[data-color-mode="light"] .negotiation-result-card .text-zinc-100,
+  .app-shell[data-color-mode="light"] .negotiation-result-card .text-zinc-200,
+  .app-shell[data-color-mode="light"] .negotiation-result-card .text-zinc-300 { color: #cbd5e1 !important; }
+  .app-shell[data-color-mode="light"] .negotiation-result-card .text-zinc-400,
+  .app-shell[data-color-mode="light"] .negotiation-result-card .text-zinc-500 { color: #a1a1aa !important; }
+  .app-shell[data-color-mode="light"] .recall-view summary {
+    background-color: #eaf4f9 !important;
+    border-color: #bed6e1 !important;
+  }
+  .app-shell[data-color-mode="light"] .recall-view .recall-tree-depth-0 {
+    background: #eaf4f9 !important;
+    border-color: #bed6e1 !important;
+    box-shadow: 0 4px 12px rgba(33, 76, 94, 0.08);
+  }
+  .app-shell[data-color-mode="light"] .recall-view .recall-tree-depth-1 {
+    background: #fffaf2 !important;
+    border-color: #ded8d0 !important;
+  }
+  .app-shell[data-color-mode="light"] .recall-view .recall-tree-depth-2 {
+    background: #fff !important;
+    border-color: #d4d4d8 !important;
+  }
+  .app-shell[data-color-mode="light"] .recall-view .recall-tree-depth-3 {
+    background: #f4f4f5 !important;
+    border-color: #d4d4d8 !important;
+  }
+  .app-shell[data-color-mode="light"] .recall-view .recall-tree-node .text-white { color: #171717 !important; }
+  .app-shell[data-color-mode="light"] .recall-view .recall-tree-node .text-zinc-400,
+  .app-shell[data-color-mode="light"] .recall-view .recall-tree-node .text-zinc-500,
+  .app-shell[data-color-mode="light"] .recall-view .recall-tree-node .text-zinc-600 { color: #525252 !important; }
+  .app-shell[data-color-mode="light"] .recall-view .recall-tree-icon {
+    background: #d7edf6 !important;
+    color: #146b8a !important;
+  }
+  .app-shell[data-color-mode="light"] .recall-view .recall-tree-trigger:hover { background: #e2edf2 !important; }
+  .app-shell[data-color-mode="light"] .recall-view .recall-tree-item {
+    background: #fff !important;
+    border-color: #d4d4d8 !important;
+  }
+  .app-shell[data-color-mode="light"] .recall-view .recall-tree-item:hover { background: #f4f4f5 !important; }
+  .app-shell[data-color-mode="light"] .vocabulary-progress-card {
+    background: #fffaf2 !important;
+    border-color: #ded8d0 !important;
+  }
+  .app-shell[data-color-mode="light"] .vocabulary-progress-stats > div {
+    background: #f4f4f5 !important;
+    border: 1px solid #ded8d0;
+  }
+  .app-shell[data-color-mode="light"] .vocabulary-progress-label { color: #525252 !important; }
+  .app-shell[data-color-mode="light"] .vocabulary-activity-title { color: #fff !important; }
+  .app-shell[data-color-mode="light"] .vocabulary-mc-clue {
+    background: #fffaf2 !important;
+    border-color: #ded8d0 !important;
+    box-shadow: 0 8px 24px rgba(72, 57, 45, 0.08);
+  }
+  .app-shell[data-color-mode="light"] .vocabulary-mc-clue .text-white { color: #171717 !important; }
+  .app-shell[data-color-mode="light"] .vocabulary-mc-clue .text-zinc-200 { color: #292624 !important; }
+  .app-shell[data-color-mode="light"] .vocabulary-mc-clue .text-zinc-400 { color: #57534e !important; }
+  .app-shell[data-color-mode="light"] .vocabulary-mc-clue .text-zinc-500 { color: #737373 !important; }
+  .app-shell[data-color-mode="light"] .vocabulary-mc-clue .text-emerald-400 { color: #187a52 !important; }
+  .app-shell[data-color-mode="light"] .vocabulary-mc-clue .text-pink-300 { color: #a83267 !important; }
+  .app-shell[data-color-mode="light"] .vocabulary-mc-clue .text-amber-300 { color: #8a5a00 !important; }
+  .app-shell[data-color-mode="light"] .vocabulary-mc-clue .text-cyan-300 { color: #146b8a !important; }
+  .app-shell[data-color-mode="light"] .vocabulary-unscramble-clue,
+  .app-shell[data-color-mode="light"] .vocabulary-typeword-clue {
+    background: #fffaf2 !important;
+    border-color: #ded8d0 !important;
+    box-shadow: 0 8px 24px rgba(72, 57, 45, 0.08);
+  }
+  .app-shell[data-color-mode="light"] .vocabulary-unscramble-clue .text-white,
+  .app-shell[data-color-mode="light"] .vocabulary-typeword-clue .text-white { color: #171717 !important; }
+  .app-shell[data-color-mode="light"] .vocabulary-unscramble-clue .text-zinc-200,
+  .app-shell[data-color-mode="light"] .vocabulary-typeword-clue .text-zinc-200 { color: #292624 !important; }
+  .app-shell[data-color-mode="light"] .vocabulary-unscramble-clue .text-zinc-400,
+  .app-shell[data-color-mode="light"] .vocabulary-typeword-clue .text-zinc-400 { color: #57534e !important; }
+  .app-shell[data-color-mode="light"] .vocabulary-unscramble-clue .text-zinc-500,
+  .app-shell[data-color-mode="light"] .vocabulary-typeword-clue .text-zinc-500 { color: #737373 !important; }
+  .app-shell[data-color-mode="light"] .vocabulary-unscramble-clue .text-purple-400 { color: #6841a5 !important; }
+  .app-shell[data-color-mode="light"] .vocabulary-unscramble-clue .text-pink-300,
+  .app-shell[data-color-mode="light"] .vocabulary-typeword-clue .text-pink-300 { color: #a83267 !important; }
+  .app-shell[data-color-mode="light"] .vocabulary-unscramble-clue .text-amber-300,
+  .app-shell[data-color-mode="light"] .vocabulary-typeword-clue .text-amber-300 { color: #8a5a00 !important; }
+  .app-shell[data-color-mode="light"] .vocabulary-unscramble-clue .text-cyan-300 { color: #146b8a !important; }
+  .app-shell[data-color-mode="light"] .vocabulary-typeword-clue .text-cyan-300 { color: #146b8a !important; }
+  .app-shell[data-color-mode="light"] .vocabulary-typeword-clue .text-purple-300 { color: #6841a5 !important; }
+  .app-shell[data-color-mode="light"] .vocabulary-unscramble-letter {
+    background: #fff !important;
+    border-color: #a3a3a3 !important;
+    color: #171717 !important;
+  }
+  .app-shell[data-color-mode="light"] .vocabulary-unscramble-letter[data-used="true"] {
+    background: #e5e7eb !important;
+    border-color: #d4d4d8 !important;
+    color: #737373 !important;
+    opacity: 0.65 !important;
+  }
+  .app-shell[data-color-mode="light"] .vocabulary-unscramble-slot[data-filled="false"] {
+    background: #f4f4f5 !important;
+    border-color: #d4d4d8 !important;
+    color: #a3a3a3 !important;
+  }
+  .app-shell[data-color-mode="light"] .vocabulary-unscramble-slot[data-filled="true"][data-answer-state="idle"] {
+    background: #f3e8ff !important;
+    border-color: #a855f7 !important;
+    color: #581c87 !important;
+  }
+  .app-shell[data-color-mode="light"] .vocabulary-unscramble-slot[data-answer-state="correct"] {
+    background: #d1fae5 !important;
+    border-color: #059669 !important;
+    color: #065f46 !important;
+  }
+  .app-shell[data-color-mode="light"] .vocabulary-unscramble-slot[data-answer-state="wrong"] {
+    background: #ffe4e6 !important;
+    border-color: #e11d48 !important;
+    color: #9f1239 !important;
+  }
+  .app-shell[data-color-mode="light"] .vocabulary-typeword-answer[data-answer-state="idle"] {
+    background: #fff !important;
+    border-color: #a3a3a3 !important;
+    color: #171717 !important;
+  }
+  .app-shell[data-color-mode="light"] .vocabulary-typeword-answer[data-answer-state="idle"] .text-zinc-600 { color: #737373 !important; }
+  .app-shell[data-color-mode="light"] .vocabulary-typeword-answer[data-answer-state="correct"] {
+    background: #d1fae5 !important;
+    border-color: #059669 !important;
+    color: #065f46 !important;
+  }
+  .app-shell[data-color-mode="light"] .vocabulary-typeword-answer[data-answer-state="wrong"] {
+    background: #ffe4e6 !important;
+    border-color: #e11d48 !important;
+    color: #9f1239 !important;
+  }
+  .app-shell[data-color-mode="light"] .type-word-letter-key {
+    background: #fff !important;
+    border-color: #a3a3a3 !important;
+    color: #171717 !important;
+  }
+  .app-shell[data-color-mode="light"] .type-word-letter-key:disabled { opacity: 0.55 !important; }
+  .app-shell[data-color-mode="light"] .type-word-special-key {
+    background: #3f3f46 !important;
+    color: #fff !important;
+  }
+
+  /* Compatibility for existing app screens that still use dark utility colors. */
+  .app-shell[data-color-mode="light"] .bg-black,
+  .app-shell[data-color-mode="light"] .bg-zinc-950,
+  .app-shell[data-color-mode="light"] [class*="bg-zinc-950"],
+  .app-shell[data-color-mode="light"] .bg-slate-950,
+  .app-shell[data-color-mode="light"] .bg-neutral-950 { background-color: var(--color-background) !important; }
+  .app-shell[data-color-mode="light"] .bg-zinc-900,
+  .app-shell[data-color-mode="light"] [class*="bg-zinc-900"],
+  .app-shell[data-color-mode="light"] .bg-neutral-900,
+  .app-shell[data-color-mode="light"] .bg-slate-900,
+  .app-shell[data-color-mode="light"] [class*="bg-slate-900"] { background-color: var(--color-surface) !important; }
+  .app-shell[data-color-mode="light"] .bg-zinc-800,
+  .app-shell[data-color-mode="light"] .bg-neutral-800,
+  .app-shell[data-color-mode="light"] .bg-slate-800,
+  .app-shell[data-color-mode="light"] [class*="bg-slate-800"] { background-color: var(--color-surface-raised) !important; }
+  .app-shell[data-color-mode="light"] .text-white { color: var(--color-foreground) !important; }
+  .app-shell[data-color-mode="light"] .text-theme-foreground { color: var(--color-accent-foreground) !important; }
+  .app-shell[data-color-mode="light"] .text-zinc-100,
+  .app-shell[data-color-mode="light"] .text-zinc-200,
+  .app-shell[data-color-mode="light"] .text-zinc-300,
+  .app-shell[data-color-mode="light"] .text-slate-100,
+  .app-shell[data-color-mode="light"] .text-slate-200 { color: #262626 !important; }
+  .app-shell[data-color-mode="light"] .text-zinc-400,
+  .app-shell[data-color-mode="light"] .text-zinc-500,
+  .app-shell[data-color-mode="light"] .text-slate-400,
+  .app-shell[data-color-mode="light"] .text-slate-500 { color: #737373 !important; }
+  .app-shell[data-color-mode="light"] .border-white\/5,
+  .app-shell[data-color-mode="light"] .border-white\/10,
+  .app-shell[data-color-mode="light"] [class*="border-white/"],
+  .app-shell[data-color-mode="light"] .border-zinc-800,
+  .app-shell[data-color-mode="light"] .border-slate-800 { border-color: var(--color-border) !important; }
+  .app-shell[data-color-mode="light"] .section-hero,
+  .app-shell[data-color-mode="light"] .grammar-lesson-card,
+  .app-shell[data-color-mode="light"] .grammar-topic-surface {
+    background: var(--color-surface);
+    border-color: var(--color-border);
+  }
+  .app-shell[data-color-mode="light"] .tree-item { background: var(--color-surface); }
+  .app-shell[data-color-mode="light"] .answer-option-idle {
+    background-color: var(--color-surface-raised);
+    border-color: var(--color-border);
+  }
+  .app-shell[data-color-mode="light"] .answer-option-idle:hover { background-color: #ededed; }
+  .app-shell[data-color-mode="light"] .app-topbar {
+    color: #fff !important;
+    background: #050505 !important;
+    border-color: rgba(255, 255, 255, 0.1) !important;
+    margin: 0.5rem 0.75rem 0;
+    top: 0.5rem;
+    width: auto;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    border-radius: 1.125rem;
+    box-shadow: 0 8px 22px rgba(20, 16, 14, 0.14);
+  }
+  .app-shell[data-color-mode="light"] .app-topbar-inner-brand {
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+  }
+  .app-shell[data-color-mode="light"] .app-topbar-inner-brand .app-topbar-counters { margin-right: 0; }
+  .app-shell[data-color-mode="light"] .app-topbar .text-zinc-300,
+  .app-shell[data-color-mode="light"] .app-topbar .text-neutral-300 { color: #d4d4d8 !important; }
+  .app-shell[data-color-mode="light"] .app-topbar .text-zinc-400,
+  .app-shell[data-color-mode="light"] .app-topbar .text-zinc-500 { color: #a1a1aa !important; }
+  .app-shell[data-color-mode="light"] .app-topbar .text-white { color: #fff !important; }
+  .app-shell[data-color-mode="light"] .app-topbar nav {
+    border-color: rgba(255, 255, 255, 0.12) !important;
+    background: #18181b !important;
+  }
+
+  .app-shell[data-color-mode="light"] .light-theme-panel {
+    border-radius: 1.25rem;
+    border-color: #ded8d0 !important;
+    background: #fffaf2 !important;
+    box-shadow: 0 8px 24px rgba(92, 65, 46, 0.08);
+  }
+  .app-shell[data-color-mode="light"] .light-theme-panel .text-cyan-300,
+  .app-shell[data-color-mode="light"] .light-theme-panel .text-cyan-400 { color: #146b8a !important; }
+  .app-shell[data-color-mode="light"] .light-theme-panel .text-yellow-400 { color: #946200 !important; }
+  .app-shell[data-color-mode="light"] .home-category-art-dark { display: none; }
+  .app-shell[data-color-mode="light"] .home-category-art-light { display: block; }
+  .app-shell:not([data-color-mode="light"]) .home-category-art-light { display: none; }
+  .app-shell[data-color-mode="light"] .home-category-art-light { opacity: 0.7; }
+  .app-shell[data-color-mode="light"] .home-category-copy {
+    color: #171717 !important;
+    -webkit-text-stroke: 1px #eafaff !important;
+    paint-order: stroke fill;
+    text-shadow: 0 0 2px #d7f5ff, 0 0 4px rgba(125, 210, 240, 0.65);
+  }
+  .app-shell[data-color-mode="light"] .section-hero-art-dark { display: none; }
+  .app-shell[data-color-mode="light"] .section-hero-art-light { display: block; opacity: 0.7; }
+  .app-shell:not([data-color-mode="light"]) .section-hero-art-light { display: none; }
+  .app-shell[data-color-mode="light"] .section-hero::before {
+    background: linear-gradient(90deg, #fffaf2 0%, rgba(255, 250, 242, 0.96) 42%, rgba(255, 250, 242, 0.72) 100%);
+    content: "";
+    inset: 0;
+    pointer-events: none;
+    position: absolute;
+    z-index: 1;
+  }
+  .app-shell[data-color-mode="light"] .section-hero > :not(.section-hero-art-dark):not(.section-hero-art-light) {
+    position: relative;
+    z-index: 2;
+  }
+
+  .app-shell[data-color-mode="light"] .flip-card-face {
+    border-color: #d8d3cf !important;
+    background: #fffaf2 !important;
+    box-shadow: 0 14px 34px rgba(72, 57, 45, 0.12);
+  }
+  .app-shell[data-color-mode="light"] .flip-card-face p { color: #282421 !important; }
+  .app-shell[data-color-mode="light"] .flip-card-face span { color: #625a54 !important; }
+  .app-shell[data-color-mode="light"] .flip-card-face .text-cyan-300 { color: #28658a !important; }
+  .app-shell[data-color-mode="light"] .flip-card-face .text-cyan-400\/60 { color: #28658a !important; }
+  .app-shell[data-color-mode="light"] .flip-card-face .text-cyan-400 { color: #146b8a !important; }
+  .app-shell[data-color-mode="light"] .flip-card-face .text-purple-300,
+  .app-shell[data-color-mode="light"] .flip-card-face .text-purple-400 { color: #6841a5 !important; }
+  .app-shell[data-color-mode="light"] .flip-card-face .text-pink-300 { color: #a83267 !important; }
+  .app-shell[data-color-mode="light"] .flip-card-face .text-amber-300 { color: #8a5a00 !important; }
+
+  .app-shell[data-color-mode="light"] .theme-switch-off { background: #d4d4d8 !important; }
+  .app-shell[data-color-mode="light"] .theme-switch-on { background: #405de6 !important; }
+  .app-shell[data-color-mode="light"] .theme-switch span { border: 1px solid rgba(0, 0, 0, 0.14); }
+  .app-shell[data-color-mode="light"] .word-check-correct {
+    border: 1px solid #16804a !important;
+    background: #198754 !important;
+    color: #fff !important;
+  }
+  .app-shell[data-color-mode="light"] .word-check-correct:hover { background: #147543 !important; }
+  .app-shell[data-color-mode="light"] .word-check-incorrect {
+    border: 1px solid #c33c4a !important;
+    background: #c94350 !important;
+    color: #fff !important;
+  }
+  .app-shell[data-color-mode="light"] .word-check-incorrect:hover { background: #b73643 !important; }
+
+  .app-shell[data-color-mode="light"] .grammar-lesson-card,
+  .app-shell[data-color-mode="light"] .grammar-rule-hero,
+  .app-shell[data-color-mode="light"] .grammar-review-panel,
+  .app-shell[data-color-mode="light"] .store-plan-card {
+    border-color: #e5ddd4 !important;
+    background: #fff !important;
+    box-shadow: 0 8px 24px rgba(72, 57, 45, 0.07);
+  }
+  .app-shell[data-color-mode="light"] .glass-card { border-radius: 1.25rem; }
+  .app-shell[data-color-mode="light"] .section-hero { border-radius: 1.5rem; }
+  .app-shell[data-color-mode="light"] [class*="grammar-lesson-card"] [class*="text-[#eef0f5]"],
+  .app-shell[data-color-mode="light"] [class*="grammar-lesson-card"] [class*="text-[#c0c5d1]"] { color: #292624 !important; }
+  .app-shell[data-color-mode="light"] [class*="grammar-lesson-card"] [class*="text-[#8b93a5]"],
+  .app-shell[data-color-mode="light"] [class*="grammar-lesson-card"] [class*="text-[#5d6577]"] { color: #625b55 !important; }
+  .app-shell[data-color-mode="light"] [class*="grammar-lesson-card"] [class*="bg-[#1b1f2b]"],
+  .app-shell[data-color-mode="light"] [class*="grammar-lesson-card"] [class*="bg-[#181c27]"],
+  .app-shell[data-color-mode="light"] [class*="grammar-lesson-card"] [class*="bg-[#10131c]"] {
+    background: #f5f2ee !important;
+  }
+  .app-shell[data-color-mode="light"] [class*="grammar-lesson-card"] [class*="border-[#262b38]"] { border-color: #ddd5cd !important; }
+  .app-shell[data-color-mode="light"] .grammar-rule-hero [class*="text-[#eef0f5]"],
+  .app-shell[data-color-mode="light"] .grammar-review-panel [class*="text-[#eef0f5]"] { color: #292624 !important; }
+  .app-shell[data-color-mode="light"] .grammar-rule-hero [class*="text-[#8b93a5]"],
+  .app-shell[data-color-mode="light"] .grammar-review-panel [class*="text-[#8b93a5]"] { color: #625b55 !important; }
+  .app-shell[data-color-mode="light"] .grammar-rule-hero [class*="bg-[#0a0c11]"],
+  .app-shell[data-color-mode="light"] .grammar-review-panel { background: #fff !important; }
+  .app-shell[data-color-mode="light"] .grammar-rule-hero [class*="bg-[#1b1f2b]"],
+  .app-shell[data-color-mode="light"] .grammar-rule-hero [class*="bg-[#181c27]"],
+  .app-shell[data-color-mode="light"] .grammar-rule-hero [class*="bg-[#10131c]"] { background: #f5f2ee !important; }
+  .app-shell[data-color-mode="light"] .store-hero {
+    border-color: #ead9c9;
+    background: radial-gradient(circle at 50% 0%, #fff1d6 0, transparent 50%), linear-gradient(135deg, #fffaf3, #f5e8e1);
+    box-shadow: 0 12px 30px rgba(99, 65, 45, 0.08);
+  }
+  .app-shell[data-color-mode="light"] .store-hero-orbit {
+    color: #fff;
+    background: linear-gradient(145deg, #4f5bd5, #c13584 55%, #f77737);
+    box-shadow: 0 5px 16px rgba(193, 53, 132, 0.24);
+  }
+  .app-shell[data-color-mode="light"] [class*="bg-emerald-400/"],
+  .app-shell[data-color-mode="light"] [class*="bg-emerald-500/"],
+  .app-shell[data-color-mode="light"] [class*="bg-green-400/"],
+  .app-shell[data-color-mode="light"] [class*="bg-green-500/"] { background-color: #dcfce7 !important; }
+  .app-shell[data-color-mode="light"] [class*="bg-rose-400/"],
+  .app-shell[data-color-mode="light"] [class*="bg-rose-500/"],
+  .app-shell[data-color-mode="light"] [class*="bg-red-400/"],
+  .app-shell[data-color-mode="light"] [class*="bg-red-500/"] { background-color: #fee2e2 !important; }
+  .app-shell[data-color-mode="light"] .text-emerald-200,
+  .app-shell[data-color-mode="light"] .text-emerald-300,
+  .app-shell[data-color-mode="light"] .text-green-200,
+  .app-shell[data-color-mode="light"] .text-green-300 { color: #166534 !important; }
+  .app-shell[data-color-mode="light"] .text-rose-200,
+  .app-shell[data-color-mode="light"] .text-rose-300,
+  .app-shell[data-color-mode="light"] .text-red-200,
+  .app-shell[data-color-mode="light"] .text-red-300,
+  .app-shell[data-color-mode="light"] .text-rose-400,
+  .app-shell[data-color-mode="light"] .text-red-400 { color: #991b1b !important; }
+  .app-shell[data-color-mode="light"] .text-emerald-400,
+  .app-shell[data-color-mode="light"] .text-green-400 { color: #166534 !important; }
+
+  /* The grammar lessons use a small set of handwritten dark palette values. */
+  .app-shell[data-color-mode="light"] [class*="text-[#eef0f5]"],
+  .app-shell[data-color-mode="light"] [class*="text-[#c0c5d1]"] { color: #292624 !important; }
+  .app-shell[data-color-mode="light"] [class*="text-[#8b93a5]"],
+  .app-shell[data-color-mode="light"] [class*="text-[#5d6577]"] { color: #625b55 !important; }
+  .app-shell[data-color-mode="light"] [class*="text-[#34d399]"] { color: #15803d !important; }
+  .app-shell[data-color-mode="light"] [class*="text-[#fb7185]"] { color: #b4233b !important; }
+  .app-shell[data-color-mode="light"] [class*="text-[#4fd1ff]"] { color: #0b7494 !important; }
+  .app-shell[data-color-mode="light"] [class*="bg-[#0a0c11]"],
+  .app-shell[data-color-mode="light"] [class*="bg-[#10131c]"],
+  .app-shell[data-color-mode="light"] [class*="bg-[#181c27]"],
+  .app-shell[data-color-mode="light"] [class*="bg-[#1b1f2b]"] { background: #f5f2ee !important; }
+  .app-shell[data-color-mode="light"] [class*="border-[#262b38]"] { border-color: #ddd5cd !important; }
 
   .content-shell {
     @apply flex-1 overflow-y-auto px-page-x pt-page-top;

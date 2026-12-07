@@ -345,7 +345,7 @@ function VocabularyUnscrambleContent() {
             </div>
 
             {/* Prompt Card */}
-            <Card className="mb-6 relative overflow-hidden border border-purple-400/25 bg-gradient-to-br from-purple-950/30 via-zinc-900/90 to-zinc-950 p-5 shadow-xl">
+            <Card className="vocabulary-unscramble-clue mb-6 relative overflow-hidden border border-purple-400/25 bg-gradient-to-br from-purple-950/30 via-zinc-900/90 to-zinc-950 p-5 shadow-xl">
               <div className="flex items-center justify-between mb-2">
                 <span className="text-[10px] font-extrabold uppercase tracking-widest text-purple-400">
                   Clue & Meaning
@@ -437,7 +437,9 @@ function VocabularyUnscrambleContent() {
                       key={`slot-${index}`}
                       type="button"
                       onClick={() => handleSlotClick(index)}
-                      className={`h-12 w-10 sm:w-11 rounded-xl border-2 flex items-center justify-center text-lg font-black transition-all duration-150 active:scale-95 ${colorClasses}`}
+                      className={`vocabulary-unscramble-slot h-12 w-10 sm:w-11 rounded-xl border-2 flex items-center justify-center text-lg font-black transition-all duration-150 active:scale-95 ${colorClasses}`}
+                      data-answer-state={answerState}
+                      data-filled={isFilled}
                     >
                       {item ? item.char : "·"}
                     </button>
@@ -460,11 +462,13 @@ function VocabularyUnscrambleContent() {
                       type="button"
                       disabled={isUsed || answerState !== "idle"}
                       onClick={() => handleLetterClick(item)}
-                      className={`h-12 w-10 sm:w-11 rounded-xl border-2 flex items-center justify-center text-lg font-black transition-all duration-150 ${
+                      className={`vocabulary-unscramble-letter h-12 w-10 sm:w-11 rounded-xl border-2 flex items-center justify-center text-lg font-black transition-all duration-150 ${
                         isUsed
                           ? "border-white/5 bg-zinc-900/30 text-zinc-700 opacity-30 cursor-default"
                           : "border-white/15 bg-zinc-800/90 text-white hover:border-purple-400 hover:bg-zinc-700 active:scale-95 shadow-md shadow-black/40"
                       }`}
+                      data-answer-state={answerState}
+                      data-used={isUsed}
                     >
                       {item.char}
                     </button>

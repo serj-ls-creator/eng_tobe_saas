@@ -32,6 +32,13 @@ self.addEventListener("fetch", (event) => {
   }
 
   const { request } = event;
+  const requestUrl = new URL(request.url);
+
+  // Next.js chunks are versioned with the current build. Never serve an old
+  // webpack runtime or route chunk from the app-shell cache after deployment.
+  if (requestUrl.origin === self.location.origin && requestUrl.pathname.startsWith("/_next/")) {
+    return;
+  }
 
   // Skip caching for chrome-extension and other non-http(s) requests
   if (!request.url.startsWith('http')) {

@@ -32,7 +32,7 @@ export function AdjectiveOrderLesson() {
       <div className="mb-4">
         <Link href="/grammar" className="text-xs text-zinc-500 transition-colors hover:text-zinc-300">&larr; Back to Grammar</Link>
       </div>
-      <section className="overflow-hidden rounded-[34px] border border-[#262b38] bg-[#0a0c11] p-5 shadow-2xl shadow-black/35">
+      <section className="grammar-rule-hero overflow-hidden rounded-[34px] border border-[#262b38] bg-[#0a0c11] p-5 shadow-2xl shadow-black/35">
         <div className="mb-2 text-center text-[11px] font-bold uppercase tracking-[0.16em] text-[#5d6577]">Grammar lesson · A2</div>
         <h1 className="bg-gradient-to-r from-[#4fd1ff] via-[#a78bfa] to-[#f472b6] bg-clip-text text-center text-[32px] font-black leading-[1.05] tracking-tight text-transparent">Adjective Order</h1>
         <p className="mx-auto mt-2 max-w-lg text-center text-[14px] leading-6 text-[#8b93a5]">When you use more than one adjective, they usually follow a natural order.</p>

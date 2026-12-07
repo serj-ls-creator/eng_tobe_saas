@@ -139,7 +139,7 @@ export default function VocabularyLearnPage() {
                 </div>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2">
-                    <span className="text-base font-bold text-white group-hover:text-cyan-300 transition-colors">
+                    <span className="vocabulary-activity-title inline-flex rounded-md px-1.5 py-0.5 text-base font-bold" style={{ color: "#fff", backgroundColor: "rgba(3, 7, 18, 0.5)" }}>
                       Cards
                     </span>
                     <span className="rounded-full bg-cyan-400/15 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-cyan-400">
@@ -164,7 +164,7 @@ export default function VocabularyLearnPage() {
                 </div>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2">
-                    <span className="text-base font-bold text-white group-hover:text-emerald-300 transition-colors">
+                    <span className="vocabulary-activity-title inline-flex rounded-md px-1.5 py-0.5 text-base font-bold" style={{ color: "#fff", backgroundColor: "rgba(3, 7, 18, 0.5)" }}>
                       Multiple Choice
                     </span>
                     <span className="rounded-full bg-emerald-400/15 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-emerald-400">
@@ -189,7 +189,7 @@ export default function VocabularyLearnPage() {
                 </div>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2">
-                    <span className="text-base font-bold text-white group-hover:text-purple-300 transition-colors">
+                    <span className="vocabulary-activity-title inline-flex rounded-md px-1.5 py-0.5 text-base font-bold" style={{ color: "#fff", backgroundColor: "rgba(3, 7, 18, 0.5)" }}>
                       Unscramble
                     </span>
                     <span className="rounded-full bg-purple-400/15 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-purple-400">
@@ -214,7 +214,7 @@ export default function VocabularyLearnPage() {
                 </div>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2">
-                    <span className="text-base font-bold text-white group-hover:text-pink-300 transition-colors">
+                    <span className="vocabulary-activity-title inline-flex rounded-md px-1.5 py-0.5 text-base font-bold" style={{ color: "#fff", backgroundColor: "rgba(3, 7, 18, 0.5)" }}>
                       Type the Word
                     </span>
                     <span className="rounded-full bg-pink-400/15 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-pink-400">
