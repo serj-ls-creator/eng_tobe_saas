@@ -167,7 +167,7 @@ export default function AppHomePage() {
                           >
                             <Icon className="h-4.5 w-4.5" />
                           </div>
-                          <div className="home-category-copy text-sm font-medium">{item.title}</div>
+                          <div className="home-category-title-pill text-sm font-medium">{item.title}</div>
                           <div className="home-category-copy mt-0.5 text-xs">{item.subtitle}</div>
                         </div>
                       </Card>
@@ -184,7 +184,7 @@ export default function AppHomePage() {
                         </div>
                         <div className="min-w-0">
                           <div className="flex items-center gap-2">
-                            <span className="home-category-copy text-sm font-medium">My Vocabulary</span>
+                            <span className="home-category-title-pill text-sm font-medium">My Vocabulary</span>
                             <span className="rounded-full bg-purple-500/15 px-2 py-0.5 text-[10px] font-medium text-purple-300">
                               Personal
                             </span>
