@@ -26,7 +26,7 @@ The signed-in application defaults to dark mode. Light mode is an optional, pers
 | Muted text | `#A1A1AA` | `#737373` |
 | Border | `rgba(255, 255, 255, 0.10)` | `#DBDBDB` |
 
-Light mode keeps the existing component geometry and route accents while changing the app canvas and shared surfaces to neutral light colors. Maintain readable foreground/background contrast for every activity state. The top app bar remains black in both modes to preserve the shared navigation identity. Recall follows the saved app theme and uses neutral gray surfaces and dark text in light mode while retaining the Words accent. The global mode preference is shared across app pages.
+Light mode keeps the existing component geometry and route accents while changing the app canvas and shared surfaces to neutral light colors. Maintain readable foreground/background contrast for every activity state. The top app bar uses the same floating, rounded layout in both modes, with the logo and subtitle on the left and counters plus menu on the right; it remains black in both modes to preserve the shared navigation identity. Recall follows the saved app theme and uses neutral gray surfaces and dark text in light mode while retaining the Words accent. The global mode preference is shared across app pages.
 
 ### Home category artwork
 

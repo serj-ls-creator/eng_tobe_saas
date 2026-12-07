@@ -115,6 +115,21 @@ a {
   .app-shell:not([data-color-mode="light"]) .theme-switch-off { background: #3f3f46; }
   .app-shell:not([data-color-mode="light"]) .theme-switch-on { background: #4f5bd5; }
   .app-topbar-counters { margin-right: 0.5rem; }
+  .app-topbar {
+    margin: 0.5rem 0.75rem 0;
+    top: 0.5rem;
+    width: auto;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    border-radius: 1.125rem;
+    background: #050505 !important;
+    color: #fff !important;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28);
+  }
+  .app-topbar-inner-brand {
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+  }
+  .app-topbar-inner-brand .app-topbar-counters { margin-right: 0; }
   .app-shell[data-color-mode="light"] .wordle-game .wordle-key { color: #fff !important; }
   .app-shell[data-color-mode="light"] .word-dive-game .word-dive-question-card {
     background: #fff !important;
@@ -349,18 +364,8 @@ a {
     color: #fff !important;
     background: #050505 !important;
     border-color: rgba(255, 255, 255, 0.1) !important;
-    margin: 0.5rem 0.75rem 0;
-    top: 0.5rem;
-    width: auto;
-    border: 1px solid rgba(255, 255, 255, 0.12) !important;
-    border-radius: 1.125rem;
-    box-shadow: 0 8px 22px rgba(20, 16, 14, 0.14);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.18);
   }
-  .app-shell[data-color-mode="light"] .app-topbar-inner-brand {
-    padding-left: 0.5rem;
-    padding-right: 0.5rem;
-  }
-  .app-shell[data-color-mode="light"] .app-topbar-inner-brand .app-topbar-counters { margin-right: 0; }
   .app-shell[data-color-mode="light"] .app-topbar .text-zinc-300,
   .app-shell[data-color-mode="light"] .app-topbar .text-neutral-300 { color: #d4d4d8 !important; }
   .app-shell[data-color-mode="light"] .app-topbar .text-zinc-400,
