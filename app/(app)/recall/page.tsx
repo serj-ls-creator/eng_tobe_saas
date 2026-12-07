@@ -4,6 +4,7 @@ import Link from "next/link";
 import { TopBarServer as TopBar } from "@/components/layout/TopBarServer";
 import { Card } from "@/components/ui/card";
 import { RecallTree, type RecallTreeNode } from "@/components/recall/RecallTree";
+import { RecallSectionAccordion } from "@/components/recall/RecallSectionAccordion";
 import { getRecallSnapshot, type RecallSection } from "@/lib/learning-progress";
 import { isPremium } from "@/lib/isPremium";
 import type { RecallItem } from "@/lib/learning-progress-shared";
@@ -170,7 +171,7 @@ export default async function RecallPage() {
         <div className="mb-4">
           <Link
             href="/home"
-            className="text-xs text-zinc-500 transition-colors hover:text-zinc-300"
+            className="recall-back-link text-xs text-zinc-500 transition-colors hover:text-zinc-300"
           >
             {"<-"} Back to Home
           </Link>
@@ -195,15 +196,7 @@ export default async function RecallPage() {
           <div className="space-y-5 pb-4">
             {(Object.keys(SECTION_TITLES) as RecallSection[]).map((section) => (
               <section key={section}>
-                <details className="group" open={false}>
-                  <summary className="mb-3 flex cursor-pointer list-none items-center justify-between rounded-2xl border px-4 py-3" style={{ backgroundColor: "var(--recall-section-background)", borderColor: "var(--recall-section-border)" }}>
-                    <h2 className="recall-section-title text-lg font-semibold" style={{ color: "var(--color-foreground)" }}>{SECTION_TITLES[section]}</h2>
-                    <div className="flex items-center gap-3">
-                      <span className="text-xs" style={{ color: "var(--color-muted)" }}>{recall.sections[section].length} due</span>
-                      <span className="text-xs transition-transform group-open:rotate-180" style={{ color: "var(--color-muted)" }}>⌄</span>
-                    </div>
-                  </summary>
-
+                <RecallSectionAccordion title={SECTION_TITLES[section]} dueCount={recall.sections[section].length}>
                   {recall.sections[section].length === 0 ? (
                     <Card className="p-4">
                       <p className="text-sm text-zinc-500">Nothing to review here yet.</p>
@@ -213,7 +206,7 @@ export default async function RecallPage() {
                       <RecallTree nodes={buildRecallTree(section, recall.sections[section])} premium={premium} />
                     </div>
                   )}
-                </details>
+                </RecallSectionAccordion>
               </section>
             ))}
           </div>

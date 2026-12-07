@@ -13,6 +13,25 @@ This document describes the shared visual language for the signed-in application
 - **Interaction:** Shared buttons and inputs use the current route accent for focus and primary actions. Keep visible focus, disabled, pressed, and hover states.
 - **Feedback:** Success, error, warning, and neutral information keep semantic colors across every theme. A route accent must not replace correctness feedback.
 
+## Color modes
+
+The signed-in application defaults to dark mode. Light mode is an optional, persistent app preference stored as `app-color-mode`; it is applied by the app shell through `data-color-mode`. The public landing page is outside this preference and keeps its existing dark design.
+
+| Token | Dark | Light |
+| --- | --- | --- |
+| App background | `#050505` | `#FAFAFA` |
+| Standard surface | `#101010` | `#FFFFFF` |
+| Raised surface | `#181818` | `#F4F4F5` |
+| Main text | `#FFFFFF` | `#171717` |
+| Muted text | `#A1A1AA` | `#737373` |
+| Border | `rgba(255, 255, 255, 0.10)` | `#DBDBDB` |
+
+Light mode keeps the existing component geometry and route accents while changing the app canvas and shared surfaces to neutral light colors. Maintain readable foreground/background contrast for every activity state. The top app bar remains black in both modes to preserve the shared navigation identity. Recall follows the saved app theme and uses neutral gray surfaces and dark text in light mode while retaining the Words accent. The global mode preference is shared across app pages.
+
+### Home category artwork
+
+Home uses the dedicated light-theme category artwork from `data/pic/light` when light mode is active. Keep the artwork at `opacity: 0.8` (20% dimming) so text stays readable without washing out the illustrations. Category names use compact white translucent pills with black text and no shadow; supporting descriptions remain plain text without an outline. Dark mode continues to use the existing artwork and treatment.
+
 ## Route themes
 
 Themes are applied by the signed-in app shell and inherited by nested pages and activities. Each route changes the accent family while retaining the same background, surfaces, typography, spacing, and component geometry.
@@ -41,6 +60,9 @@ When adding a page, use the shared components and token utilities first. Keep a 
 ## Migration status
 
 - The signed-in app shell assigns route themes to nested paths; Recall inherits Words' accent.
+- The signed-in app shell defaults to dark mode, stores the optional light preference, and leaves the landing page dark. Recall follows the same app theme preference as other signed-in pages.
+- Light mode uses the neutral shared palette documented above; the app top bar remains black in either mode.
+- Home's light category illustrations use 20% dimming and compact translucent white title pills.
 - Foundation tokens are connected to Tailwind and shared Button, Input, Card, page-shell, top bar, streak/completion feedback, and bottom navigation styles.
 - Secondary and outline buttons and input surfaces use the shared surface and border tokens; the app loading shell uses the same background tokens as the regular shell.
 - Shared section hero panels now draw their accent from the active route theme.

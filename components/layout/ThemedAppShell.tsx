@@ -36,6 +36,7 @@ function getRouteTheme(pathname: string) {
 export function ThemedAppShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const [mode, setMode] = useState<AppColorMode>("dark");
+  const pageMode = mode;
 
   useEffect(() => {
     const readStoredMode = () => {
@@ -55,8 +56,19 @@ export function ThemedAppShell({ children }: { children: ReactNode }) {
     };
   }, []);
 
+  useEffect(() => {
+    document.documentElement.classList.toggle("dark", pageMode === "dark");
+  }, [pageMode]);
+
+  useEffect(() => {
+    return () => {
+      // The public landing page keeps its original dark appearance.
+      document.documentElement.classList.add("dark");
+    };
+  }, []);
+
   return (
-    <div className="app-shell" data-theme={getRouteTheme(pathname)} data-color-mode={mode}>
+    <div className="app-shell" data-theme={getRouteTheme(pathname)} data-color-mode={pageMode}>
       <main className="flex-1">{children}</main>
       <BottomNav />
     </div>
