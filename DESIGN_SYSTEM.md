@@ -34,7 +34,7 @@ Home uses the dedicated light-theme category artwork from `data/pic/light` when 
 
 ### Light activity controls
 
-- Shared English speech buttons use a deep orange surface (`#C2410C`) with a white speaker icon in light mode; hover deepens the orange (`#9A3412`). Dark mode retains the yellow treatment.
+- Shared English speech buttons use a yellow-orange surface (`#E58A00`) with a white speaker icon in light mode; hover deepens the orange (`#C96F00`). Dark mode retains the yellow treatment.
 - Section hero panels across all app sections use a slightly darker cool gray (`#E9EDF1`) in light mode. Their background illustrations are shown at `opacity: 0.8` for additional visibility; text remains above the translucent overlay.
 
 ## Route themes

@@ -96,7 +96,7 @@ export function TopBar({ title, backHref, showBrand = false, points = 0, streak 
             )}
           </div>
 
-          <div className="app-topbar-counters ml-auto flex shrink-0 items-center gap-2">
+          <div className="app-topbar-counters ml-auto flex shrink-0 items-center" style={{ gap: 3 }}>
             {/* Points counter — shown on every page */}
             <button
               type="button"
@@ -126,7 +126,7 @@ export function TopBar({ title, backHref, showBrand = false, points = 0, streak 
             ) : null}
           </div>
 
-          <div className={`relative shrink-0 ${menuOpen ? "z-50" : ""}`}>
+          <div className={`relative ml-[3px] shrink-0 ${menuOpen ? "z-50" : ""}`} style={{ marginLeft: 3 }}>
             <button
               type="button"
               aria-label={menuOpen ? "Close menu" : "Open menu"}

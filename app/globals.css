@@ -366,11 +366,15 @@ a {
   }
   .app-shell[data-color-mode="light"] .recall-view .recall-tree-item:hover { background: #f3f4f6 !important; }
   .app-shell[data-color-mode="light"] .strict-english-tts-button {
-    background: #c2410c !important;
+    background: #e58a00 !important;
     background-image: none !important;
     color: #fff !important;
   }
-  .app-shell[data-color-mode="light"] .strict-english-tts-button:hover { background: #9a3412 !important; }
+  .app-shell[data-color-mode="light"] .strict-english-tts-button svg {
+    color: #fff !important;
+    stroke: #fff !important;
+  }
+  .app-shell[data-color-mode="light"] .strict-english-tts-button:hover { background: #c96f00 !important; }
   .app-shell[data-color-mode="light"] .home-word-of-day-add {
     background: #22d3ee !important;
     background-image: none !important;
