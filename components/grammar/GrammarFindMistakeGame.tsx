@@ -95,7 +95,7 @@ export function GrammarFindMistakeGame({
   return (
     <div className="min-h-screen bg-black text-white">
       <TopBar points={points} />
-      <div className="content-shell pb-12 pt-5">
+      <div className="content-shell activity-page-active pb-12 pt-5">
         <div className="mb-4 flex items-center justify-between gap-3">
           <Link href={basePath} className="text-xs text-zinc-500 transition-colors hover:text-zinc-300">&larr; Back to Levels</Link>
           <span className="text-right text-xs font-medium text-zinc-400">Level {level.level} &mdash; {level.title}</span>

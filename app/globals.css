@@ -126,6 +126,7 @@ a {
     box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28);
   }
   .app-shell:has(.activity-shell) .app-topbar,
+  .app-shell:has(.activity-page-active) .app-topbar,
   .app-shell .app-topbar-static {
     position: static !important;
     top: auto !important;

@@ -177,7 +177,7 @@ export default function WordOrderFindMistakeGamePage({ params }: PageProps) {
       <TopBar points={points} />
       <FlyingWords words={['subject', 'verb', 'object', 'manner', 'place', 'time', 'frequency', 'questions']} />
 
-      <div className="content-shell pb-12">
+      <div className="content-shell activity-page-active pb-12">
         {/* Navigation / Header */}
         <div className="mb-4 flex items-center justify-between">
           <Link
