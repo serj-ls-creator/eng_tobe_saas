@@ -35,13 +35,13 @@ function getRouteTheme(pathname: string) {
 
 export function ThemedAppShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
-  const [mode, setMode] = useState<AppColorMode>("dark");
+  const [mode, setMode] = useState<AppColorMode>("light");
   const pageMode = mode;
 
   useEffect(() => {
     const readStoredMode = () => {
       const storedMode = window.localStorage.getItem("app-color-mode");
-      if (storedMode === "light" || storedMode === "dark") setMode(storedMode);
+      setMode(storedMode === "dark" ? "dark" : "light");
     };
     const onThemeChange = (event: Event) => {
       const nextMode = (event as CustomEvent<AppColorMode>).detail;

@@ -24,13 +24,13 @@ export function TopBar({ title, backHref, showBrand = false, points = 0, streak 
   const [menuOpen, setMenuOpen] = useState(false);
   const [showPointsModal, setShowPointsModal] = useState(false);
   const [showStreakModal, setShowStreakModal] = useState(false);
-  const [lightTheme, setLightTheme] = useState(false);
+  const [lightTheme, setLightTheme] = useState(true);
 
   useEffect(() => {
     const syncTheme = (event?: Event) => {
       const eventMode = (event as CustomEvent<"light" | "dark"> | undefined)?.detail;
       const storedMode = window.localStorage.getItem("app-color-mode");
-      setLightTheme(eventMode ? eventMode === "light" : storedMode === "light");
+      setLightTheme(eventMode ? eventMode === "light" : storedMode !== "dark");
     };
     syncTheme();
     window.addEventListener("app-color-mode-change", syncTheme);

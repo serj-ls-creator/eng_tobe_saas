@@ -15,7 +15,7 @@ This document describes the shared visual language for the signed-in application
 
 ## Color modes
 
-The signed-in application defaults to dark mode. Light mode is an optional, persistent app preference stored as `app-color-mode`; it is applied by the app shell through `data-color-mode`. The public landing page is outside this preference and keeps its existing dark design.
+The signed-in application defaults to light mode. Dark mode is an optional, persistent app preference stored as `app-color-mode`; it is applied by the app shell through `data-color-mode`. An existing explicit mode choice is preserved. The public landing page is outside this preference and keeps its existing dark design.
 
 | Token | Dark | Light |
 | --- | --- | --- |
@@ -65,7 +65,7 @@ When adding a page, use the shared components and token utilities first. Keep a 
 ## Migration status
 
 - The signed-in app shell assigns route themes to nested paths; Recall inherits Words' accent.
-- The signed-in app shell defaults to dark mode, stores the optional light preference, and leaves the landing page dark. Recall follows the same app theme preference as other signed-in pages.
+- The signed-in app shell defaults to light mode, stores the selected preference, and leaves the landing page dark. Recall follows the same app theme preference as other signed-in pages.
 - Light mode uses the neutral shared palette documented above; the app top bar remains black in either mode.
 - Home's light category illustrations use 20% dimming and compact translucent white title pills.
 - Foundation tokens are connected to Tailwind and shared Button, Input, Card, page-shell, top bar, streak/completion feedback, and bottom navigation styles.

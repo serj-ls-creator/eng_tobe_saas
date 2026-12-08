@@ -11,12 +11,12 @@ import { createBrowserClient } from '@supabase/ssr';
 
 export function MoreClient() {
   const { enabled, setEnabled } = useSoundEffects();
-  const [lightTheme, setLightTheme] = useState(false);
+  const [lightTheme, setLightTheme] = useState(true);
   const router = useRouter();
 
   useEffect(() => {
     const savedMode = window.localStorage.getItem('app-color-mode');
-    setLightTheme(savedMode === 'light');
+    setLightTheme(savedMode !== 'dark');
     const syncTheme = (event: Event) => {
       const mode = (event as CustomEvent<'light' | 'dark'>).detail;
       if (mode === 'light' || mode === 'dark') setLightTheme(mode === 'light');
