@@ -82,7 +82,7 @@ export function TopBar({ title, backHref, showBrand = false, points = 0, streak 
             ) : null}
             {showBrand ? (
               <>
-                <Image src="/logo.svg" alt={UI_TEXT.appName} width={32} height={32} className="shrink-0" />
+                <Image src="/logo.png" alt={UI_TEXT.appName} width={32} height={32} className="shrink-0 object-contain" />
                 <div className="min-w-0">
                   <h1 className="truncate whitespace-nowrap text-base font-bold">{UI_TEXT.appName}</h1>
                   <p className="truncate whitespace-nowrap text-[11px] text-zinc-500">{UI_TEXT.homeSubtitle}</p>
