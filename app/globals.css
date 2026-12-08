@@ -125,6 +125,11 @@ a {
     color: #fff !important;
     box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28);
   }
+  .app-shell:has(.activity-shell) .app-topbar,
+  .app-shell .app-topbar-static {
+    position: static !important;
+    top: auto !important;
+  }
   .app-topbar-inner-brand {
     padding-left: 0.5rem;
     padding-right: 0.5rem;
@@ -360,11 +365,37 @@ a {
     border-color: #9ca3af !important;
   }
   .app-shell[data-color-mode="light"] .recall-view .recall-tree-item:hover { background: #f3f4f6 !important; }
+  .app-shell[data-color-mode="light"] .strict-english-tts-button {
+    background: #c2410c !important;
+    background-image: none !important;
+    color: #fff !important;
+  }
+  .app-shell[data-color-mode="light"] .strict-english-tts-button:hover { background: #9a3412 !important; }
+  .app-shell[data-color-mode="light"] .home-word-of-day-add {
+    background: #22d3ee !important;
+    background-image: none !important;
+    color: #050505 !important;
+    box-shadow: none !important;
+  }
+  .app-shell[data-color-mode="light"] .home-word-of-day-add:hover { background: #06b6d4 !important; }
   .app-shell[data-color-mode="light"] .app-topbar {
     color: #fff !important;
-    background: #050505 !important;
+    background: #344b66 !important;
     border-color: rgba(255, 255, 255, 0.1) !important;
-    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.18);
+    box-shadow: 0 8px 22px rgba(20, 16, 14, 0.14);
+  }
+  .app-shell[data-color-mode="light"] .app-topbar-counters > button {
+    background: rgba(234, 179, 8, 0.1) !important;
+  }
+  .app-shell[data-color-mode="light"] .app-topbar-counters > button svg,
+  .app-shell[data-color-mode="light"] .app-topbar-counters > button span { color: #facc15 !important; }
+  .app-shell[data-color-mode="light"] .app-topbar-menu-button {
+    border-color: rgba(255, 255, 255, 0.35) !important;
+    color: #f8fafc !important;
+  }
+  .app-shell[data-color-mode="light"] .app-topbar-menu-button:hover {
+    border-color: rgba(255, 255, 255, 0.65) !important;
+    color: #fff !important;
   }
   .app-shell[data-color-mode="light"] .app-topbar .text-zinc-300,
   .app-shell[data-color-mode="light"] .app-topbar .text-neutral-300 { color: #d4d4d8 !important; }
@@ -373,7 +404,7 @@ a {
   .app-shell[data-color-mode="light"] .app-topbar .text-white { color: #fff !important; }
   .app-shell[data-color-mode="light"] .app-topbar nav {
     border-color: rgba(255, 255, 255, 0.12) !important;
-    background: #18181b !important;
+    background: #344b66 !important;
   }
 
   .app-shell[data-color-mode="light"] .light-theme-panel {
@@ -403,15 +434,17 @@ a {
     box-shadow: none;
   }
   .app-shell[data-color-mode="light"] .section-hero-art-dark { display: none; }
-  .app-shell[data-color-mode="light"] .section-hero-art-light { display: block; opacity: 0.7; }
+  .app-shell[data-color-mode="light"] .section-hero-art-light { display: block; opacity: 0.8; }
   .app-shell:not([data-color-mode="light"]) .section-hero-art-light { display: none; }
   .app-shell[data-color-mode="light"] .section-hero {
     position: relative;
     isolation: isolate;
     overflow: hidden;
+    background: #e9edf1 !important;
+    border-color: #c5ced6 !important;
   }
   .app-shell[data-color-mode="light"] .section-hero::before {
-    background: linear-gradient(90deg, #ffffff 0%, rgba(255, 255, 255, 0.96) 42%, rgba(255, 255, 255, 0.72) 100%);
+    background: linear-gradient(90deg, #e9edf1 0%, rgba(233, 237, 241, 0.94) 42%, rgba(233, 237, 241, 0.68) 100%);
     content: "";
     inset: 0;
     pointer-events: none;

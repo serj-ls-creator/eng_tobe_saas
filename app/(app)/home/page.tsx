@@ -45,8 +45,8 @@ const quickLinks: Array<{
 }> = [
   { href: "/grammar", title: "Grammar + Tenses", subtitle: "24 topics", icon: BookOpen, color: "#4FD1FF", image: grammarArt, lightImage: grammarLightArt },
   { href: "/words", title: "Words", subtitle: "7 categories", icon: BookOpenText, color: "#00E5FF", image: wordsArt, lightImage: wordsLightArt },
-  { href: "/idioms", title: "Idioms", subtitle: "7 topics", icon: Lightbulb, color: "#F472B6", image: idiomsArt, lightImage: idiomsLightArt },
   { href: "/phrasal-verbs", title: "Phrasal verbs", subtitle: "4 topics", icon: Rocket, color: "#A855F7", image: phverbsArt, lightImage: phverbsLightArt },
+  { href: "/idioms", title: "Idioms", subtitle: "7 topics", icon: Lightbulb, color: "#F472B6", image: idiomsArt, lightImage: idiomsLightArt },
   { href: "/sentences", title: "Sentences", subtitle: "A1 to C2", icon: MessageCircleMore, color: "#34D399", image: sentencesArt, lightImage: sentencesLightArt },
   { href: "/games", title: "Games", subtitle: "Wordle & more", icon: Gamepad2, color: "#FFD93D", image: gamesArt, lightImage: gamesLightArt },
 ];

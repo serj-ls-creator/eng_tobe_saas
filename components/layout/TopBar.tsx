@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { ChevronLeft, Flame, Menu, Star, Sun, X } from "lucide-react";
 
 import { UI_TEXT } from "@/constants/ui";
@@ -19,6 +20,7 @@ interface TopBarProps {
 const POINTS_GOAL = 20000;
 
 export function TopBar({ title, backHref, showBrand = false, points = 0, streak = 0 }: TopBarProps) {
+  const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const [showPointsModal, setShowPointsModal] = useState(false);
   const [showStreakModal, setShowStreakModal] = useState(false);
@@ -63,10 +65,14 @@ export function TopBar({ title, backHref, showBrand = false, points = 0, streak 
 
   const pointsForDisplay = Math.min(points, POINTS_GOAL);
   const pointsProgress = Math.min((points / POINTS_GOAL) * 100, 100);
+  const isStandaloneGame =
+    /^\/games\/(?:wordle|wordsearch)\/[^/]+$/.test(pathname) ||
+    /^\/games\/memory\/[^/]+\/[^/]+$/.test(pathname) ||
+    /^\/games\/negotiation\/[^/]+$/.test(pathname);
 
   return (
     <>
-      <header className="app-topbar sticky top-0 z-30 border-b border-border bg-background backdrop-blur-xl">
+      <header className={`app-topbar ${isStandaloneGame ? "app-topbar-static" : "sticky top-0"} z-30 border-b border-border bg-background backdrop-blur-xl`}>
         <div className={`mx-auto flex h-14 max-w-[430px] items-center justify-between ${showBrand ? "app-topbar-inner-brand" : "px-4"}`}>
           <div className="flex min-w-0 flex-1 items-center gap-2">
             {backHref ? (
@@ -124,7 +130,7 @@ export function TopBar({ title, backHref, showBrand = false, points = 0, streak 
               aria-expanded={menuOpen}
               aria-controls="app-page-menu"
               onClick={() => setMenuOpen((open) => !open)}
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 text-zinc-300 transition-colors hover:border-white/20 hover:text-white"
+              className="app-topbar-menu-button flex h-9 w-9 items-center justify-center rounded-full border border-white/10 text-zinc-300 transition-colors hover:border-white/20 hover:text-white"
             >
               {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>

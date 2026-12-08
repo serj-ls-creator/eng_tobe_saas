@@ -26,11 +26,16 @@ The signed-in application defaults to dark mode. Light mode is an optional, pers
 | Muted text | `#A1A1AA` | `#737373` |
 | Border | `rgba(255, 255, 255, 0.10)` | `#DBDBDB` |
 
-Light mode keeps the existing component geometry and route accents while changing the app canvas and shared surfaces to neutral light colors. Maintain readable foreground/background contrast for every activity state. The top app bar uses the same floating, rounded layout in both modes, with the logo and subtitle on the left and counters plus menu on the right; it remains black in both modes to preserve the shared navigation identity. Recall follows the saved app theme and uses neutral gray surfaces and dark text in light mode while retaining the Words accent. The global mode preference is shared across app pages.
+Light mode keeps the existing component geometry and route accents while changing the app canvas and shared surfaces to neutral light colors. Maintain readable foreground/background contrast for every activity state. The top app bar and its dropdown menu use the same floating, rounded layout and solid blue-gray fill (`#344B66`), with the logo and subtitle on the left and counters plus menu on the right. Dark mode keeps its near-black fill. Points and streak symbols remain yellow in both modes. Recall follows the saved app theme and uses neutral gray surfaces and dark text in light mode while retaining the Words accent. The global mode preference is shared across app pages.
 
 ### Home category artwork
 
-Home uses the dedicated light-theme category artwork from `data/pic/light` when light mode is active. Keep the artwork at `opacity: 0.8` (20% dimming) so text stays readable without washing out the illustrations. Category names use compact white translucent pills with black text and no shadow; supporting descriptions remain plain text without an outline. Dark mode continues to use the existing artwork and treatment.
+Home uses the dedicated light-theme category artwork from `data/pic/light` when light mode is active. Keep the artwork at `opacity: 0.8` (20% dimming) so text stays readable without washing out the illustrations. Category names use compact white translucent pills with black text and no shadow; supporting descriptions remain plain text without an outline. The Word of the Day “Add to My Vocabulary” button is solid cyan in light mode, matching the cyan start of its dark-mode gradient.
+
+### Light activity controls
+
+- Shared English speech buttons use a deep orange surface (`#C2410C`) with a white speaker icon in light mode; hover deepens the orange (`#9A3412`). Dark mode retains the yellow treatment.
+- Section hero panels across all app sections use a slightly darker cool gray (`#E9EDF1`) in light mode. Their background illustrations are shown at `opacity: 0.8` for additional visibility; text remains above the translucent overlay.
 
 ## Route themes
 
