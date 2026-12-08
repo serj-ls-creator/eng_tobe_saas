@@ -73,7 +73,7 @@ export function TopBar({ title, backHref, showBrand = false, points = 0, streak 
   return (
     <>
       <header className={`app-topbar ${isStandaloneGame ? "app-topbar-static" : "sticky top-0"} z-30 border-b border-border bg-background backdrop-blur-xl`}>
-        <div className={`mx-auto flex h-14 max-w-[430px] items-center justify-between ${showBrand ? "app-topbar-inner-brand" : "px-4"}`}>
+        <div className="app-topbar-inner-brand mx-auto flex h-14 max-w-[430px] items-center justify-between">
           <div className="flex min-w-0 flex-1 items-center gap-2">
             {backHref ? (
               <Link href={backHref} className="flex h-8 w-8 items-center justify-center rounded-full hover:bg-white/5">
@@ -89,7 +89,10 @@ export function TopBar({ title, backHref, showBrand = false, points = 0, streak 
                 </div>
               </>
             ) : (
-              <span className="truncate whitespace-nowrap text-sm font-semibold">{title}</span>
+              <>
+                <Image src="/logo.png" alt="" aria-hidden="true" width={32} height={32} className="shrink-0 object-contain" />
+                <span className="min-w-0 truncate whitespace-nowrap text-sm font-semibold">{title}</span>
+              </>
             )}
           </div>
 
