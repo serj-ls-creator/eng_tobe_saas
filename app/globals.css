@@ -376,6 +376,11 @@ a {
     stroke: #fff !important;
   }
   .app-shell[data-color-mode="light"] .strict-english-tts-button:hover { background: #c96f00 !important; }
+  .app-shell[data-color-mode="light"] .grammar-search-match {
+    background: #67e8f9 !important;
+    color: #111 !important;
+    -webkit-text-fill-color: #111 !important;
+  }
   .app-shell[data-color-mode="light"] .home-word-of-day-add {
     background: #22d3ee !important;
     background-image: none !important;

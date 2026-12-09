@@ -224,7 +224,7 @@ function highlightMatches(text: string, tokens: string[]): ReactNode {
   return parts.map((part, index) => {
     const isMatch = validTokens.some((token) => part.toLowerCase() === token);
     return isMatch ? (
-      <span key={index} className="rounded bg-cyan-400/25 px-0.5 text-cyan-200">
+      <span key={index} className="grammar-search-match rounded bg-cyan-400/25 px-0.5 text-cyan-200">
         {part}
       </span>
     ) : (
