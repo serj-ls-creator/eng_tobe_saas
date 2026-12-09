@@ -56,7 +56,6 @@ const QUICK_SUGGESTIONS: Record<GrammarSearchMode, readonly string[]> = {
   titles: [
     "Articles",
     "Present Perfect",
-    "Conditionals",
     "Modals",
     "Passive",
     "Adjective Order",
