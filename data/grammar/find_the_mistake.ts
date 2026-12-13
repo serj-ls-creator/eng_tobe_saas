@@ -1,4 +1,6 @@
 import type { GrammarLesson, LessonBlock, LessonExample, LessonMistake } from "@/constants/grammar-lessons/types";
+import type { MistakeLevel, MistakeOption } from "@/data/grammar/types";
+import { adjectiveBasicsLevels } from "@/data/grammar/adjectives/adjective-basics";
 import { ADJECTIVE_LESSONS } from "@/constants/grammar-lessons/adjectives";
 import { ADVERB_LESSONS } from "@/constants/grammar-lessons/adverbs";
 import { CONDITIONAL_LESSONS } from "@/constants/grammar-lessons/conditionals";
@@ -19,24 +21,7 @@ import { TENSE_LESSONS } from "@/constants/grammar-lessons/tenses";
 import { GRAMMAR_EXAMPLES } from "@/constants/grammar-examples";
 import { articleLevels } from "@/data/grammar/article/fill_the_gap";
 
-export interface MistakeOption {
-  text: string;
-  incorrect: boolean;
-  correction?: string;
-  explanation?: string;
-}
-
-export interface MistakeRound {
-  id: string;
-  options: MistakeOption[];
-}
-
-export interface MistakeLevel {
-  level: number;
-  title: string;
-  description: string;
-  items: MistakeRound[];
-}
+export type { MistakeLevel, MistakeOption, MistakeRound } from "@/data/grammar/types";
 
 export const MISTAKE_LEVELS = [
   { level: 1, title: "Starter", description: "Find a clear mistake in a short, everyday sentence." },
@@ -125,47 +110,8 @@ function cleanSentence(value: string): string {
   return capitalizeSentence(cleaned);
 }
 
-const SENTENCE_CONTEXT_SUBJECTS = [
-  "Anna", "Ben", "Chloe", "Daniel", "Emma", "Liam", "Mia", "Noah", "Our teacher", "A student",
-  "The manager", "My cousin", "Our guide", "The new student", "One classmate"
-];
-const SENTENCE_CONTEXT_ACTIONS = [
-  "wrote this sentence in a message", "read this sentence aloud in class", "put this sentence on the board",
-  "shared this sentence with the group", "used this sentence in a story", "added this sentence to a notebook",
-  "showed this sentence to a friend", "included this sentence in a report", "practised this sentence after class",
-  "copied this sentence into an exercise"
-];
-
-function sentenceKey(sentence: string): string {
-  return sentence.toLocaleLowerCase().replace(/[^a-z0-9]+/g, "").trim();
-}
-
-function makeSentenceUnique(sentence: string, used: Set<string>, seed: number): { text: string; frame?: (value: string) => string } {
-  const clean = cleanSentence(sentence);
-  const key = sentenceKey(clean);
-  if (!used.has(key)) {
-    used.add(key);
-    return { text: clean };
-  }
-
-  const variants = SENTENCE_CONTEXT_SUBJECTS.length * SENTENCE_CONTEXT_ACTIONS.length;
-  for (let attempt = 0; attempt < variants; attempt += 1) {
-    const index = (seed + attempt) % variants;
-    const subject = SENTENCE_CONTEXT_SUBJECTS[Math.floor(index / SENTENCE_CONTEXT_ACTIONS.length)];
-    const action = SENTENCE_CONTEXT_ACTIONS[index % SENTENCE_CONTEXT_ACTIONS.length];
-    const frame = (value: string) => `${subject} ${action}: “${cleanSentence(value)}”`;
-    const framed = frame(clean);
-    const framedKey = sentenceKey(framed);
-    if (!used.has(framedKey)) {
-      used.add(framedKey);
-      return { text: framed, frame };
-    }
-  }
-
-  // The grammar datasets are small enough that the context variants above should not run out.
-  const fallback = `${SENTENCE_CONTEXT_SUBJECTS[seed % SENTENCE_CONTEXT_SUBJECTS.length]} wrote this sentence down: “${clean}”`;
-  used.add(sentenceKey(fallback));
-  return { text: fallback, frame: (value) => `${SENTENCE_CONTEXT_SUBJECTS[seed % SENTENCE_CONTEXT_SUBJECTS.length]} wrote this sentence down: “${cleanSentence(value)}”` };
+function cleanOption(sentence: string): { text: string } {
+  return { text: cleanSentence(sentence) };
 }
 
 function lessonMistakes(lesson: GrammarLesson | undefined): LessonMistake[] {
@@ -199,7 +145,6 @@ function shuffle<T>(items: T[], seed: number): T[] {
 
 function buildArticleLevels(): MistakeLevel[] {
   const levels = articleLevels.slice(0, 4);
-  const usedSentences = new Set<string>();
   return MISTAKE_LEVELS.map((meta, levelIndex) => {
     const source = levels[levelIndex];
     const items = source.items.map((item, itemIndex) => {
@@ -224,15 +169,8 @@ function buildArticleLevels(): MistakeLevel[] {
         ...distractors.map((text) => ({ text, incorrect: false })),
         { text: wrong, incorrect: true, correction: cleanSentence(correct), explanation: item.explanation },
       ];
-      const uniqueOptions = options.map((option, optionIndex) => {
-        const unique = makeSentenceUnique(option.text, usedSentences, hash(`${item.id}-${levelIndex}-${optionIndex}`));
-        return {
-          ...option,
-          text: unique.text,
-          ...(option.correction && unique.frame ? { correction: unique.frame(option.correction) } : {})
-        };
-      });
-      return { id: `article-${levelIndex + 1}-${itemIndex + 1}`, options: shuffle(uniqueOptions, hash(item.id)) };
+      const cleanedOptions = options.map((option) => ({ ...option, ...cleanOption(option.text) }));
+      return { id: `article-${levelIndex + 1}-${itemIndex + 1}`, options: shuffle(cleanedOptions, hash(item.id)) };
     });
     return { ...meta, items };
   });
@@ -242,6 +180,7 @@ const ARTICLE_LEVELS = buildArticleLevels();
 
 export function getGrammarMistakeLevels(categoryId: string, topicId: string): MistakeLevel[] | null {
   if (categoryId === "articles" && topicId === "articles") return ARTICLE_LEVELS;
+  if (categoryId === "adjectives" && topicId === "adjective-basics") return adjectiveBasicsLevels;
 
   const lesson = LESSONS[categoryId]?.[topicId];
   if (!lesson && !MANUAL_MISTAKES[categoryId]?.[topicId]) return null;
@@ -256,11 +195,10 @@ export function getGrammarMistakeLevels(categoryId: string, topicId: string): Mi
     ...(GRAMMAR_EXAMPLES[topicId] ?? []).map(cleanSentence),
   ])].filter((sentence) => sentence.length > 12 && !/\bnot\s*:/i.test(sentence));
   const safePool = correctPool.length >= 4 ? correctPool : [...new Set([...correctPool, ...fallbackCorrect])];
-  const usedSentences = new Set<string>();
-
   return MISTAKE_LEVELS.map((levelInfo) => {
     const items = Array.from({ length: 10 }, (_, roundIndex) => {
-      const mistake = mistakes[(roundIndex + levelInfo.level - 1) % mistakes.length];
+      const mistakeIndex = ((levelInfo.level - 1) * 10 + roundIndex) % mistakes.length;
+      const mistake = mistakes[mistakeIndex];
       const incorrect = cleanSentence(mistake.incorrect);
       const sortedCorrect = [...safePool].filter((sentence) => sentence !== incorrect).sort((left, right) => left.length - right.length);
       const bandStart = Math.floor((levelInfo.level - 1) * sortedCorrect.length / 4);
@@ -280,15 +218,8 @@ export function getGrammarMistakeLevels(categoryId: string, topicId: string): Mi
         ...selectedCorrect.map((text) => ({ text, incorrect: false })),
         { text: incorrect, incorrect: true, correction: cleanSentence(mistake.correct), explanation: mistake.explanation },
       ];
-      const uniqueOptions = options.map((option, optionIndex) => {
-        const unique = makeSentenceUnique(option.text, usedSentences, hash(`${categoryId}-${topicId}-${levelInfo.level}-${roundIndex}-${optionIndex}`));
-        return {
-          ...option,
-          text: unique.text,
-          ...(option.correction && unique.frame ? { correction: unique.frame(option.correction) } : {})
-        };
-      });
-      return { id: `${categoryId}-${topicId}-l${levelInfo.level}-r${roundIndex + 1}`, options: shuffle(uniqueOptions, hash(`${categoryId}-${topicId}-${levelInfo.level}-${roundIndex}`)) };
+      const cleanedOptions = options.map((option) => ({ ...option, ...cleanOption(option.text) }));
+      return { id: `${categoryId}-${topicId}-l${levelInfo.level}-r${roundIndex + 1}`, options: shuffle(cleanedOptions, hash(`${categoryId}-${topicId}-${levelInfo.level}-${roundIndex}`)) };
     });
     return { ...levelInfo, items };
   });
