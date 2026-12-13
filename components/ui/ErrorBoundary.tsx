@@ -13,6 +13,13 @@ interface ErrorBoundaryState {
   errorInfo?: any;
 }
 
+const CHUNK_RETRY_KEY = "app-chunk-retry-at";
+const CHUNK_RETRY_COOLDOWN_MS = 30_000;
+
+function isChunkLoadError(error: Error): boolean {
+  return /ChunkLoadError|Loading (?:CSS )?chunk \d+ failed|Failed to fetch dynamically imported module|Importing a module script failed/i.test(error.message);
+}
+
 export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
   constructor(props: ErrorBoundaryProps) {
     super(props);
@@ -26,6 +33,19 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
   componentDidCatch(error: Error, errorInfo: any) {
     console.error('ErrorBoundary caught an error:', error, errorInfo);
     this.setState({ error, errorInfo });
+
+    if (isChunkLoadError(error)) {
+      try {
+        const now = Date.now();
+        const lastRetryAt = Number(window.sessionStorage.getItem(CHUNK_RETRY_KEY) || 0);
+        if (!lastRetryAt || now - lastRetryAt > CHUNK_RETRY_COOLDOWN_MS) {
+          window.sessionStorage.setItem(CHUNK_RETRY_KEY, String(now));
+          window.location.reload();
+        }
+      } catch {
+        // Keep the error screen usable when storage is unavailable.
+      }
+    }
   }
 
   render() {
