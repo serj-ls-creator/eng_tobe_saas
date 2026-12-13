@@ -340,6 +340,10 @@ a {
     border-color: var(--color-border);
   }
   .app-shell[data-color-mode="light"] .answer-option-idle:hover { background-color: #ededed; }
+  .app-shell[data-color-mode="light"] .grammar-answer-letter {
+    background-color: #0284c7 !important;
+    color: #ffffff !important;
+  }
   .app-shell[data-color-mode="light"] .recall-view .recall-back-link { color: #171717 !important; }
   .app-shell[data-color-mode="light"] .recall-view .section-hero h1 { color: #171717 !important; }
   .app-shell[data-color-mode="light"] .recall-view .section-hero p { color: #404040 !important; }

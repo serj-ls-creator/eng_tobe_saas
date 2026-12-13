@@ -118,7 +118,7 @@ export function GrammarFindMistakeGame({
           {currentRound.options.map((option, index) => (
             <button key={`${currentRound.id}-${index}`} type="button" onClick={() => selectOption(index)} disabled={answerState !== "idle"}
               className={`w-full rounded-2xl border p-4 text-left text-sm leading-6 transition-all ${optionStyle(index)}`}>
-              <span className="mr-3 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/5 text-[11px] font-bold text-zinc-400">{String.fromCharCode(65 + index)}</span>
+              <span className="grammar-answer-letter mr-3 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/5 text-[11px] font-bold text-zinc-400">{String.fromCharCode(65 + index)}</span>
               {option.text}
             </button>
           ))}

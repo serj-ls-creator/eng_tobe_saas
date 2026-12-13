@@ -61,7 +61,7 @@
     5. `buildArticleLevels()` — генерация уровней для `articles` на основе `articleLevels` из `data/grammar/article/fill_the_gap.ts`.
   - **Уникализация и нормализация:**
     - `cleanSentence()` удаляет префикс `Not:`, пояснения в скобках в конце строки и приводит первую букву к заглавной (`capitalizeSentence()`).
-    - Данные подтем постепенно выносятся в `data/grammar/<categoryId>/<topicId>.ts`. `data/grammar/adjectives/adjective-basics.ts` содержит 4 уровня по 10 раундов; в каждом раунде 4 правильных варианта с одной конструкцией и 1 ошибочный. Для этой подтемы используются новые предложения без контекстных вступлений. Остальные темы пока используют общий генератор и ожидают отдельные файлы.
+    - Данные отдельных подтем выносятся в `data/grammar/<categoryId>/<topicId>.ts`. `adjectives/adjective-basics.ts` и `adjectives/adjective-order.ts` содержат по 4 статических уровня с 10 раундами; в каждом раунде 4 правильных варианта и 1 ошибочный. Остальные темы продолжают использовать прежний общий генератор.
 - **`data/grammar/wordorder/find_the_mistake.ts`** — статический набор `wordOrderMistakeLevels` (4 уровня по 10 заданий с `tokens` и `swapPair`).
 - **`data/grammar/article/fill_the_gap.ts`** — статический набор `articleLevels` для игры «Fill the Gap» (и одновременно источник для `articles` в `find_the_mistake.ts`).
 - **`data/grammar/adjectiveorder/sentence_builder.ts`** — статический набор заданий для конструктора предложений `Adjective Order`.
