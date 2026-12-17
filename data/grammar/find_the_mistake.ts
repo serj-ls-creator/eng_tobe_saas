@@ -15,6 +15,10 @@ import { adverbsTimePlaceLevels } from "@/data/grammar/adverbs/adverbs-time-plac
 import { adverbsOfDegreeLevels } from "@/data/grammar/adverbs/adverbs-of-degree";
 import { adverbPositionLevels } from "@/data/grammar/adverbs/adverb-position";
 import { comparativeSuperlativeAdverbsLevels } from "@/data/grammar/adverbs/comparative-superlative-adverbs";
+import { adjectivesVsAdverbsLevels } from "@/data/grammar/adverbs/adjectives-vs-adverbs";
+import { articlesMistakeLevels } from "@/data/grammar/articles/articles";
+import { zeroConditionalMistakeLevels } from "@/data/grammar/conditionals/zero-conditional";
+import { firstConditionalMistakeLevels } from "@/data/grammar/conditionals/first-conditional";
 import { ADJECTIVE_LESSONS } from "@/constants/grammar-lessons/adjectives";
 import { ADVERB_LESSONS } from "@/constants/grammar-lessons/adverbs";
 import { CONDITIONAL_LESSONS } from "@/constants/grammar-lessons/conditionals";
@@ -33,7 +37,6 @@ import { SENTENCE_LESSONS } from "@/constants/grammar-lessons/sentences";
 import { VERB_LESSONS } from "@/constants/grammar-lessons/verbs";
 import { TENSE_LESSONS } from "@/constants/grammar-lessons/tenses";
 import { GRAMMAR_EXAMPLES } from "@/constants/grammar-examples";
-import { articleLevels } from "@/data/grammar/article/fill_the_gap";
 
 export type { MistakeLevel, MistakeOption, MistakeRound } from "@/data/grammar/types";
 
@@ -196,51 +199,10 @@ function shuffle<T>(items: T[], seed: number): T[] {
   return result;
 }
 
-function buildArticleLevels(): MistakeLevel[] {
-  const levels = articleLevels.slice(0, 4);
-  const usedSentences = new Set<string>();
-  return MISTAKE_LEVELS.map((meta, levelIndex) => {
-    const source = levels[levelIndex];
-    const items = source.items.map((item, itemIndex) => {
-      const answers = [...item.answers];
-      const correct = item.sentence.replace(/___/g, () => answers.shift() ?? "");
-      const wrongAnswers = [...item.answers];
-      const correctArticle = wrongAnswers[0] ?? "";
-      wrongAnswers[0] = (["a", "an", "the", ""] as const).find((article) => article !== correctArticle) ?? "the";
-      const wrong = item.sentence.replace(/___/g, () => wrongAnswers.shift() ?? "");
-      const correctPool = source.items
-        .filter((other) => other.id !== item.id)
-        .map((other) => {
-          const otherAnswers = [...other.answers];
-          return other.sentence.replace(/___/g, () => otherAnswers.shift() ?? "").trim();
-        });
-      const distractors = shuffle([...new Set([correct, ...correctPool])].filter((sentence) => sentence !== wrong), hash(`${item.id}-article-options`)).slice(0, 4);
-      while (distractors.length < 4) {
-        const candidate = fallbackCorrect[(itemIndex + distractors.length) % fallbackCorrect.length];
-        if (candidate !== wrong && !distractors.includes(candidate)) distractors.push(candidate);
-      }
-      const options: MistakeOption[] = [
-        ...distractors.map((text) => ({ text, incorrect: false })),
-        { text: wrong, incorrect: true, correction: cleanSentence(correct), explanation: item.explanation },
-      ];
-      const uniqueOptions = options.map((option, optionIndex) => {
-        const unique = makeSentenceUnique(option.text, usedSentences, hash(`${item.id}-${levelIndex}-${optionIndex}`));
-        return {
-          ...option,
-          text: unique.text,
-          ...(option.correction && unique.frame ? { correction: unique.frame(option.correction) } : {})
-        };
-      });
-      return { id: `article-${levelIndex + 1}-${itemIndex + 1}`, options: shuffle(uniqueOptions, hash(item.id)) };
-    });
-    return { ...meta, items };
-  });
-}
-
-const ARTICLE_LEVELS = buildArticleLevels();
-
 export function getGrammarMistakeLevels(categoryId: string, topicId: string): MistakeLevel[] | null {
-  if (categoryId === "articles" && topicId === "articles") return ARTICLE_LEVELS;
+  if (categoryId === "articles" && topicId === "articles") return articlesMistakeLevels;
+  if (categoryId === "conditional-sentences" && topicId === "zero-conditional") return zeroConditionalMistakeLevels;
+  if (categoryId === "conditional-sentences" && topicId === "first-conditional") return firstConditionalMistakeLevels;
   if (categoryId === "adjectives" && topicId === "adjective-basics") return adjectiveBasicsLevels;
   if (categoryId === "adjectives" && topicId === "adjective-order") return adjectiveOrderLevels;
   if (categoryId === "adjectives" && topicId === "comparative-adjectives") return comparativeAdjectivesLevels;
@@ -256,6 +218,7 @@ export function getGrammarMistakeLevels(categoryId: string, topicId: string): Mi
   if (categoryId === "adverbs" && topicId === "adverbs-of-degree") return adverbsOfDegreeLevels;
   if (categoryId === "adverbs" && topicId === "adverb-position") return adverbPositionLevels;
   if (categoryId === "adverbs" && topicId === "comparative-superlative-adverbs") return comparativeSuperlativeAdverbsLevels;
+  if (categoryId === "adverbs" && topicId === "adjectives-vs-adverbs") return adjectivesVsAdverbsLevels;
 
   const lesson = LESSONS[categoryId]?.[topicId];
   if (!lesson && !MANUAL_MISTAKES[categoryId]?.[topicId]) return null;
