@@ -1,13 +1,14 @@
 'use client';
 
 import Link from 'next/link';
+import type { ReactNode } from 'react';
 import { AlertCircle, CheckCircle, ArrowLeft, Mail } from 'lucide-react';
 
 import { Card } from '@/components/ui/card';
 
 interface Section {
   title: string;
-  content: string[];
+  content: ReactNode[];
 }
 
 interface Props {

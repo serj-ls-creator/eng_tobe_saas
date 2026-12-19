@@ -322,10 +322,10 @@ export function StorePremiumCard({ points, isPremium, premiumExpiresAt, subscrip
 
           <p className="text-sm text-zinc-400">Full access to all content. No renewals.</p>
           <div className="mt-4 flex flex-wrap items-baseline gap-x-2 gap-y-1">
-            <span className="text-2xl font-black text-white">$39<span className="text-sm align-baseline leading-none">.99</span></span>
-            <span className="text-sm text-zinc-500 line-through">$59.99</span>
+            <span className="text-2xl font-black text-white">$29<span className="text-sm align-baseline leading-none">.99</span></span>
+            <span className="text-sm text-zinc-500 line-through">$49.99</span>
           </div>
-          <p className="mt-1 text-xs font-medium text-emerald-400">Save 33% · New Year offer until Jan 10</p>
+          <p className="mt-1 text-xs font-medium text-emerald-400">Save 40% · New Year offer until Jan 10</p>
           <div className="mt-3 space-y-1 text-xs text-zinc-400">
             <p>One payment · No auto-renew</p>
             <p>All future updates included</p>
@@ -423,7 +423,8 @@ export function StorePremiumCard({ points, isPremium, premiumExpiresAt, subscrip
       </p>
 
       <p className="text-xs leading-relaxed text-zinc-500 text-center">
-        Your subscription will automatically renew for the same duration unless canceled at least 24 hours before the end of the current period. You can cancel at any time at no additional cost, and your subscription will remain active until the end of the current billing cycle.
+        Subscriptions automatically renew for the same duration unless canceled at least 24 hours before the end of the current period. You can cancel anytime at no extra cost, and access continues until the end of the billing cycle. <strong>Lifetime Access</strong> is a one-time payment with no renewals — access lasts for the lifetime of the service. See{' '}
+        <Link href="/about/terms-of-use" className="text-cyan-400 underline underline-offset-2 hover:text-cyan-300">Terms of Use</Link>.
       </p>
 
     </div>

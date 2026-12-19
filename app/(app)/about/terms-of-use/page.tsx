@@ -35,6 +35,7 @@ export default function TermsOfUsePage() {
               "Our order process is conducted by our authorized payment processor. The processor handles all customer service inquiries and returns.",
               "Premium subscriptions provide access to enhanced features.",
               "Subscriptions automatically renew unless cancelled at least 24 hours before end of current period.",
+              <><strong>Lifetime Access</strong> means a one-time payment granting you access to the current Premium features of the Service for the lifetime of the Service — that is, for as long as we continue to actively operate, maintain, and offer English to be. It does not refer to your natural lifetime or guarantee that the Service will operate indefinitely. If we decide to discontinue the Service, we will make reasonable efforts to provide advance notice.</>,
               "Prices are subject to change with 30 days' notice via email or in-app notification."
             ]
           },
