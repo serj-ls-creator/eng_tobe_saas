@@ -322,7 +322,7 @@ export function StorePremiumCard({ points, isPremium, premiumExpiresAt, subscrip
 
           <p className="text-sm text-zinc-400">Full access to all content. No renewals.</p>
           <div className="mt-4 flex flex-wrap items-baseline gap-x-2 gap-y-1">
-            <span className="text-2xl font-black text-white">$39.99</span>
+            <span className="text-2xl font-black text-white">$39<span className="text-sm align-baseline leading-none">.99</span></span>
             <span className="text-sm text-zinc-500 line-through">$59.99</span>
           </div>
           <p className="mt-1 text-xs font-medium text-emerald-400">Save 33% · New Year offer until Jan 10</p>
