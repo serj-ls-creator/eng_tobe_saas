@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Star, Crown, Zap } from 'lucide-react';
+import { Star, Crown, Zap, Infinity as InfinityIcon } from 'lucide-react';
 import Link from 'next/link';
 import { Card } from '@/components/ui/card';
 import { CreemCheckout } from '@creem_io/nextjs';
@@ -31,6 +31,8 @@ const PREMIUM_PLANS = [
   { id: '3-month', title: '3 Months', price: { whole: '$9', cents: '.49' }, monthly: '$3.16 / month', fullPrice: '$11.97', save: 'Save 20%', badge: 'Most popular' },
   { id: '1-month', title: '1 Month', price: { whole: '$3', cents: '.99' }, monthly: '$3.99 / month', fullPrice: null, save: null, badge: null },
 ];
+
+const LIFETIME_PRODUCT_ID = process.env.NEXT_PUBLIC_CREEM_PRODUCT_ID_Lifetime ?? '';
 
 interface UserProfile {
   id?: string;
@@ -305,6 +307,65 @@ export function StorePremiumCard({ points, isPremium, premiumExpiresAt, subscrip
           </Card>
         </div>
       ))}
+
+      <Card className="store-plan-card relative px-6 pb-6 pt-6">
+        <div className="relative">
+          <div className="flex items-center gap-3 mb-4">
+            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-500/20">
+              <InfinityIcon className="h-6 w-6 text-emerald-400" />
+            </div>
+            <div>
+              <div className="text-base font-bold text-white">LIFETIME ACCESS</div>
+              <div className="text-xs text-zinc-500">Pay once. Learn forever.</div>
+            </div>
+          </div>
+
+          <p className="text-sm text-zinc-400">Full access to all content. No renewals.</p>
+          <div className="mt-4 flex items-baseline gap-2">
+            <span className="text-2xl font-black text-white">$39.99</span>
+            <span className="text-sm text-zinc-500 line-through">$59.99</span>
+            <span className="text-xs font-medium text-emerald-400">Save 33% · New Year offer until Jan 10</span>
+          </div>
+          <div className="mt-3 space-y-1 text-xs text-zinc-400">
+            <p>One payment · No auto-renew</p>
+            <p>All future updates included</p>
+          </div>
+
+          {currentPremium && activeProductId === LIFETIME_PRODUCT_ID ? (
+            <div className="mt-4 rounded-xl border border-emerald-400/30 bg-emerald-400/10 px-4 py-3 text-center text-sm font-semibold text-emerald-300">
+              Lifetime access active
+            </div>
+          ) : !user ? (
+            <Link
+              href="/auth/login"
+              className="mt-4 w-full py-3 rounded-xl font-bold text-sm transition-colors text-center min-h-[44px] flex items-center justify-center"
+              style={{ background: 'linear-gradient(135deg, #34D399, #00E5FF)', color: '#000' }}
+            >
+              Get Lifetime Access
+            </Link>
+          ) : LIFETIME_PRODUCT_ID ? (
+            <CreemCheckout
+              productId={LIFETIME_PRODUCT_ID}
+              customer={user.email ? { email: user.email } : undefined}
+              successUrl="/store"
+              referenceId={user.user_id || user.id || ''}
+              metadata={{ source: 'web' }}
+            >
+              <button
+                className="mt-4 w-full py-3 rounded-xl font-bold text-sm transition-colors hover:opacity-90"
+                style={{ background: 'linear-gradient(135deg, #34D399, #00E5FF)', color: '#000' }}
+              >
+                Get Lifetime Access
+              </button>
+            </CreemCheckout>
+          ) : (
+            <button disabled className="mt-4 w-full py-3 rounded-xl font-bold text-sm opacity-50 cursor-not-allowed">
+              Lifetime Access unavailable
+            </button>
+          )}
+          <p className="mt-2 text-center text-[11px] text-zinc-500">One payment · No auto-renew</p>
+        </div>
+      </Card>
 
       <Card className="store-plan-card relative px-6 pb-6 pt-6">
         <div className="relative">
