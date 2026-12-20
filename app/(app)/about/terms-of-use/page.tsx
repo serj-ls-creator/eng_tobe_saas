@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { TopBar } from "@/components/layout/TopBar";
+import { TopBarServer as TopBar } from "@/components/layout/TopBarServer";
 import { SupportContent } from "@/components/technical-support/SupportContent";
 import { createPageMetadata } from "@/lib/metadata";
 
