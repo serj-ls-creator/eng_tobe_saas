@@ -1,4 +1,4 @@
-import { TopBar } from "@/components/layout/TopBar";
+import { TopBarServer as TopBar } from "@/components/layout/TopBarServer";
 import { SupportContent } from "@/components/technical-support/SupportContent";
 
 export default function AccountDeletionPage() {

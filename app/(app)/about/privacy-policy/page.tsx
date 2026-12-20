@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { TopBar } from "@/components/layout/TopBar";
+import { TopBarServer } from "@/components/layout/TopBarServer";
 import { SupportContent } from "@/components/technical-support/SupportContent";
 import { createPageMetadata } from "@/lib/metadata";
 
@@ -11,7 +11,7 @@ export const metadata: Metadata = createPageMetadata({
 export default function PrivacyPolicyPage() {
   return (
     <>
-      <TopBar title="Privacy Policy" backHref="/about" />
+      <TopBarServer title="Privacy Policy" backHref="/about" />
       <SupportContent
         title="Privacy Policy"
         description="Last Updated: May 2026"

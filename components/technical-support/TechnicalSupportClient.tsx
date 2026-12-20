@@ -95,24 +95,24 @@ export function TechnicalSupportClient() {
           <h3 className="mb-3 text-sm font-semibold uppercase tracking-wider text-zinc-500">Subscriptions & Access</h3>
           <div className="space-y-2">
             <Card className="p-4">
-              <button className="flex items-center justify-between w-full group">
+              <Link href="/technical-support/premium-access" className="flex items-center justify-between w-full group">
                 <span className="text-xs font-medium text-white">Access to premium features after payment</span>
                 <ChevronRight className="h-4 w-4 text-zinc-400 group-hover:text-white transition-colors" />
-              </button>
+              </Link>
             </Card>
 
             <Card className="p-4">
-              <button className="flex items-center justify-between w-full group">
+              <Link href="/technical-support/subscription-management" className="flex items-center justify-between w-full group">
                 <span className="text-xs font-medium text-white">Subscription management and cancellation</span>
                 <ChevronRight className="h-4 w-4 text-zinc-400 group-hover:text-white transition-colors" />
-              </button>
+              </Link>
             </Card>
 
             <Card className="p-4">
-              <button className="flex items-center justify-between w-full group">
+              <Link href="/technical-support/payment-errors" className="flex items-center justify-between w-full group">
                 <span className="text-xs font-medium text-white">Payment processing errors</span>
                 <ChevronRight className="h-4 w-4 text-zinc-400 group-hover:text-white transition-colors" />
-              </button>
+              </Link>
             </Card>
 
             <Card className="p-4">
