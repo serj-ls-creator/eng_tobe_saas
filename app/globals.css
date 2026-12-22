@@ -334,6 +334,13 @@ a {
     background: var(--color-surface);
     border-color: var(--color-border);
   }
+  .app-shell[data-color-mode="light"] .grammar-category-card {
+    background: color-mix(in srgb, var(--grammar-category-color) 6%, #ffffff);
+    border-color: color-mix(in srgb, var(--grammar-category-color) 14%, #ffffff);
+  }
+  .app-shell[data-color-mode="light"] .grammar-topic-card-subtitle {
+    color: #1d4ed8 !important;
+  }
   .app-shell[data-color-mode="light"] .tree-item { background: var(--color-surface); }
   .app-shell[data-color-mode="light"] .answer-option-idle {
     background-color: var(--color-surface-raised);

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import { ChevronDown, ChevronRight } from "lucide-react";
 
 import { Card } from "@/components/ui/card";
@@ -28,7 +28,10 @@ export function GrammarTree({ sections, progress }: { sections: GrammarSection[]
 
         return (
           <div key={section.id} className={`fade-up fade-up-d${Math.min(index + 1, 5)}`}>
-            <Card className={`overflow-hidden ${getProgressCardClass(status)}`}>
+            <Card
+              className={`grammar-category-card overflow-hidden ${getProgressCardClass(status)}`}
+              style={{ "--grammar-category-color": section.color } as CSSProperties}
+            >
               {hasTopics ? (
                 <button type="button" onClick={() => toggleSection(section.id)} aria-expanded={isOpen}
                   className="flex w-full items-center gap-3 p-4 text-left">
@@ -36,7 +39,12 @@ export function GrammarTree({ sections, progress }: { sections: GrammarSection[]
                     <Icon className="h-5 w-5" style={{ color: section.color }} />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <p className="mb-1 truncate text-sm font-semibold">{section.name}</p>
+                    <div className="mb-1 flex items-center gap-2">
+                      <p className="truncate text-sm font-semibold">{section.name}</p>
+                      <span className="shrink-0 rounded-full border border-white/10 bg-white/5 px-2 py-0.5 text-[10px] font-medium text-zinc-400">
+                        {section.topics!.length} {section.topics!.length === 1 ? "topic" : "topics"}
+                      </span>
+                    </div>
                     <p className="truncate text-[11px] text-zinc-500">{section.description}</p>
                   </div>
                   {isOpen ? <ChevronDown className="h-5 w-5 text-zinc-500" /> : <ChevronRight className="h-5 w-5 text-zinc-500" />}

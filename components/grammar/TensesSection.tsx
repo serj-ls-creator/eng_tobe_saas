@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useState, type ReactNode } from "react";
+import { useState, type CSSProperties, type ReactNode } from "react";
 import { ChevronDown, ChevronRight } from "lucide-react";
 
 import { PremiumBadge } from "@/components/ui/PremiumBadge";
@@ -49,14 +49,24 @@ export function TensesSection({ section, progress, isPremium }: { section: Gramm
       </Link>;
     }
 
-    return <div key={key} className={`grammar-topic-surface overflow-hidden ${getProgressCardClass(topicStatus)}`}>
+    return <div
+      key={key}
+      className={`grammar-topic-surface overflow-hidden ${categoryIcon ? "grammar-category-card " : ""}${getProgressCardClass(topicStatus)}`}
+      style={categoryIcon ? ({ "--grammar-category-color": categoryIcon.color } as CSSProperties) : undefined}
+    >
       <button type="button" onClick={() => toggleTopic(key)} aria-expanded={isOpen}
         className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left transition-colors hover:bg-white/[0.03]">
         {Icon && categoryIcon ? <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-control" style={{ backgroundColor: `${categoryIcon.color}25` }}>
           <Icon className="h-5 w-5" style={{ color: categoryIcon.color }} />
         </span> : null}
         <span className="min-w-0 flex-1">
-          <span className="flex items-center gap-2 text-sm font-medium text-white">{topic.name}{!isPremium ? <PremiumBadge /> : null}</span>
+          <span className="flex flex-wrap items-center gap-2 text-sm font-medium text-white">
+            <span>{topic.name}</span>
+            <span className="shrink-0 rounded-full border border-white/10 bg-white/5 px-2 py-0.5 text-[10px] font-medium text-zinc-400">
+              {topic.topics.length} {topic.topics.length === 1 ? "topic" : "topics"}
+            </span>
+            {!isPremium ? <PremiumBadge /> : null}
+          </span>
           <span className="mt-1 block text-[11px] leading-5 text-zinc-500">{topic.rule}</span>
         </span>
         {isOpen ? <ChevronDown className="h-4 w-4 shrink-0 text-zinc-500" /> : <ChevronRight className="h-4 w-4 shrink-0 text-zinc-500" />}
