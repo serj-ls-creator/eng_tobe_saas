@@ -56,7 +56,7 @@ export default async function ArticlesFillGapLevelsPage() {
         </div>
 
         <div className="mb-6 section-hero p-5">
-          <div className="mb-2 text-[10px] uppercase tracking-[0.28em] text-cyan-300">Articles &middot; Practice</div>
+          <div className="grammar-hero-eyebrow mb-2 text-[10px] uppercase tracking-[0.28em] text-cyan-300">Articles &middot; Practice</div>
           <h1 className="mb-2 text-3xl font-black text-white">Fill the Gap</h1>
           <p className="text-sm text-zinc-200">
             Choose a difficulty level to test your knowledge of <span className="font-semibold text-white">a</span>,{" "}

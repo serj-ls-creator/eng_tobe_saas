@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import { ChevronDown, ChevronRight } from "lucide-react";
 
 import { PremiumBadge } from "@/components/ui/PremiumBadge";
@@ -35,7 +35,10 @@ export function WordsTree({ categories, isPremium, progress }: WordsTreeProps) {
 
         return (
           <div key={category.id} className={`fade-up fade-up-d${Math.min(index + 1, 5)}`}>
-            <Card className={`overflow-hidden ${getProgressCardClass(categoryStatus)}`}>
+            <Card
+              className={`words-category-card overflow-hidden ${getProgressCardClass(categoryStatus)}`}
+              style={{ "--category-tint-color": category.id === "antonyms" ? "#4f46e5" : category.color } as CSSProperties}
+            >
               <button
                 type="button"
                 onClick={() => toggleCategory(category.id)}
@@ -47,6 +50,11 @@ export function WordsTree({ categories, isPremium, progress }: WordsTreeProps) {
                 <div className="min-w-0 flex-1">
                   <div className="mb-1 flex items-center gap-2">
                     <p className="truncate text-sm font-semibold">{category.name}</p>
+                    {category.topics?.length ? (
+                      <span className="shrink-0 rounded-full border border-white/10 bg-white/5 px-2 py-0.5 text-[10px] font-medium text-zinc-400">
+                        {category.topics.length} {category.topics.length === 1 ? "topic" : "topics"}
+                      </span>
+                    ) : null}
                     {locked ? <PremiumBadge /> : null}
                   </div>
                   <p className="truncate text-[11px] text-zinc-500">{category.description}</p>

@@ -55,7 +55,7 @@ export default async function GrammarTopicPage({ params }: GrammarTopicPageProps
           <Link href="/grammar" className="text-xs text-zinc-500 transition-colors hover:text-zinc-300">← Back to Grammar</Link>
         </div>
         <div className="mb-6 section-hero p-5">
-          <div className="mb-2 text-[10px] uppercase tracking-[0.28em] text-cyan-300">{section.name}</div>
+          <div className="grammar-hero-eyebrow mb-2 text-[10px] uppercase tracking-[0.28em] text-cyan-300">{section.name}</div>
           <h1 className="mb-2 text-3xl font-black text-white">{topic.name}</h1>
           <p className="max-w-md text-sm leading-6 text-zinc-200">Choose an activity to study this topic.</p>
         </div>

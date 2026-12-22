@@ -37,6 +37,8 @@ Home uses the dedicated light-theme category artwork from `data/pic/light` when 
 - Shared English speech buttons use a yellow-orange surface (`#E58A00`) with a white speaker icon in light mode; hover deepens the orange (`#C96F00`). Dark mode retains the yellow treatment.
 - Section hero panels across all app sections use a slightly darker cool gray (`#E9EDF1`) in light mode. Their background illustrations are shown at `opacity: 0.8` for additional visibility; text remains above the translucent overlay.
 - Grammar search matches use a cyan highlight (`#67E8F9`) with black text in light mode.
+- Grammar and Words top-level category cards (`.grammar-category-card`, `.words-category-card`) use a subtle light-mode-only tint derived from each category's icon color (`6%` color-mix with `#FFFFFF` for background and `14%` for border), while keeping expandable topic count pills (`N topic` / `N topics`) next to category titles.
+- Grammar hero eyebrows (`.grammar-hero-eyebrow`) and topic activity card subtitles (`.grammar-topic-card-subtitle`) use dark blue (`#1D4ED8`) in light mode for crisp readability on light surfaces.
 
 ## Route themes
 
@@ -76,7 +78,7 @@ When adding a page, use the shared components and token utilities first. Keep a 
 - Category icon containers in Words and Sentences trees and shared category cards use the same dimensions and control radius while retaining their topic colors.
 - Repeated Grammar topic rows and the Tenses hero now use shared styles instead of duplicated gradient utility strings.
 - Grammar lesson panels share a single `grammar-lesson-card` class that preserves their existing appearance.
-- Grammar page labels, activity headings, and primary mistake-game actions use the Grammar route accent token; correctness feedback and difficulty colors remain semantic.
+- Grammar page labels, activity headings, and primary mistake-game actions use the Grammar route accent token; correctness feedback and difficulty colors remain semantic. In light mode, Grammar hero eyebrows and activity card subtitles shift to `#1D4ED8` for higher contrast, and Grammar and Words top-level category cards display expandable topic counts alongside a light-mode-only `6%` icon-color background tint.
 - Nested topic rows in Words and Sentences share a subtle surface token while retaining their progress-state border colors.
 - Words and Sentences tree links use the shared `surface-hover` token for their hover background, preserving the existing contrast.
 - Words, Sentences, and Idioms share the `category-icon` geometry while keeping each category's own icon color.
