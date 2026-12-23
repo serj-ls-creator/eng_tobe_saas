@@ -731,7 +731,7 @@ export const SENT_CATS: SentenceCategory[] = [
     name: "A1 to C2",
     description: "Sentence patterns from beginner to advanced",
     icon: "BookOpenText",
-    color: UI_COLORS.cyan,
+    color: UI_COLORS.yellow,
     section: "sentences",
     href: "/sentences/a1-c2",
     access: "free",

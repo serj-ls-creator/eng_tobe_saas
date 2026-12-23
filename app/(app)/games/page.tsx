@@ -56,6 +56,7 @@ export default async function GamesPage() {
                 color={category.color}
                 href={category.href}
                 locked={!category.isFree && !premium}
+                tintBackground
               />
             </div>
           ))}

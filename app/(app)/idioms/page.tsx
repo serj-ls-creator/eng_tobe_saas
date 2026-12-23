@@ -65,6 +65,7 @@ export default async function IdiomsPage() {
                 href={category.href}
                 locked={!category.isFree && !premium}
                 progressStatus={progress.containerStatuses[buildProgressKey({ section: "idioms", categoryId: category.id })] ?? "none"}
+                tintBackground
               />
             </div>
           ))}

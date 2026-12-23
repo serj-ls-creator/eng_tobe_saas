@@ -74,6 +74,7 @@ export default async function PhrasalVerbsPage() {
                   href={`/sentences/phrasal-verbs/${topic.id}`}
                   locked={locked}
                   progressStatus={topicStatus}
+                  tintBackground
                 />
               </div>
             );

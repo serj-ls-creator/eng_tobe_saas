@@ -37,7 +37,7 @@ Home uses the dedicated light-theme category artwork from `data/pic/light` when 
 - Shared English speech buttons use a yellow-orange surface (`#E58A00`) with a white speaker icon in light mode; hover deepens the orange (`#C96F00`). Dark mode retains the yellow treatment.
 - Section hero panels across all app sections use a slightly darker cool gray (`#E9EDF1`) in light mode. Their background illustrations are shown at `opacity: 0.8` for additional visibility; text remains above the translucent overlay.
 - Grammar search matches use a cyan highlight (`#67E8F9`) with black text in light mode.
-- Grammar and Words top-level category cards (`.grammar-category-card`, `.words-category-card`) use a subtle light-mode-only tint derived from each category's icon color (`6%` color-mix with `#FFFFFF` for background and `14%` for border), while keeping expandable topic count pills (`N topic` / `N topics`) next to category titles.
+- Grammar, Words, Phrasal Verbs, Idioms, Sentences, and Games category cards (`.grammar-category-card`, `.words-category-card`, `.category-tint-card`) use a subtle light-mode-only tint derived from each category's icon color (`6%` color-mix with `#FFFFFF` for background and `14%` for border). Grammar and Words expandable cards also show topic count pills (`N topic` / `N topics`) next to category titles.
 - Grammar hero eyebrows (`.grammar-hero-eyebrow`) and topic activity card subtitles (`.grammar-topic-card-subtitle`) use dark blue (`#1D4ED8`) in light mode for crisp readability on light surfaces.
 
 ## Route themes

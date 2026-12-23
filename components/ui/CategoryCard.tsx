@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 
@@ -15,6 +16,7 @@ interface CategoryCardProps {
   locked?: boolean;
   badge?: string;
   progressStatus?: ProgressStatus;
+  tintBackground?: boolean;
 }
 
 export function CategoryCard({
@@ -25,13 +27,17 @@ export function CategoryCard({
   href,
   locked = false,
   badge,
-  progressStatus = "none"
+  progressStatus = "none",
+  tintBackground = false
 }: CategoryCardProps) {
   const Icon = getIcon(icon);
 
   return (
     <Link href={locked ? "/store" : href} aria-disabled={locked}>
-      <Card className={`p-4 ${getProgressCardClass(progressStatus)}`}>
+      <Card
+        className={`p-4 ${tintBackground ? "category-tint-card " : ""}${getProgressCardClass(progressStatus)}`}
+        style={tintBackground ? ({ "--category-tint-color": color } as CSSProperties) : undefined}
+      >
         <div className="flex items-center gap-3">
           <div className="category-icon" style={{ backgroundColor: `${color}25` }}>
             <Icon className="h-5 w-5" style={{ color }} />

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import { ChevronDown, ChevronRight } from "lucide-react";
 
 import { PremiumBadge } from "@/components/ui/PremiumBadge";
@@ -40,7 +40,10 @@ export function SentencesTree({ categories, isPremium, progress }: SentencesTree
 
         return (
           <div key={category.id} className={`fade-up fade-up-d${Math.min(index + 1, 5)}`}>
-            <Card className={`overflow-hidden ${getProgressCardClass(categoryStatus)}`}>
+            <Card
+              className={`category-tint-card overflow-hidden ${getProgressCardClass(categoryStatus)}`}
+              style={{ "--category-tint-color": category.color } as CSSProperties}
+            >
               {hasTopics && !isA1C2 ? (
                 <button
                   type="button"

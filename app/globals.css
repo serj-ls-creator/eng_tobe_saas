@@ -335,7 +335,8 @@ a {
     border-color: var(--color-border);
   }
   .app-shell[data-color-mode="light"] .grammar-category-card,
-  .app-shell[data-color-mode="light"] .words-category-card {
+  .app-shell[data-color-mode="light"] .words-category-card,
+  .app-shell[data-color-mode="light"] .category-tint-card {
     background: color-mix(in srgb, var(--category-tint-color, var(--grammar-category-color)) 6%, #ffffff);
     border-color: color-mix(in srgb, var(--category-tint-color, var(--grammar-category-color)) 14%, #ffffff);
   }
