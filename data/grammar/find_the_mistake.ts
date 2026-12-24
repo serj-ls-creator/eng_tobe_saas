@@ -43,6 +43,10 @@ import { permissionRequestsOffersMistakeLevels } from "@/data/grammar/modals/per
 import { possibilityProbabilityMistakeLevels } from "@/data/grammar/modals/possibility-probability";
 import { modalPerfectsMistakeLevels } from "@/data/grammar/modals/modal-perfects";
 import { modalPassiveMistakeLevels } from "@/data/grammar/modals/modals-passive";
+import { commonProperNounsLevels } from "@/data/grammar/nouns/common-proper-nouns";
+import { countableUncountableNounsLevels } from "@/data/grammar/nouns/countable-uncountable-nouns";
+import { singularPluralNounsLevels } from "@/data/grammar/nouns/singular-plural-nouns";
+import { irregularPluralsLevels } from "@/data/grammar/nouns/irregular-plurals";
 import { ADJECTIVE_LESSONS } from "@/constants/grammar-lessons/adjectives";
 import { ADVERB_LESSONS } from "@/constants/grammar-lessons/adverbs";
 import { CONDITIONAL_LESSONS } from "@/constants/grammar-lessons/conditionals";
@@ -251,6 +255,10 @@ export function getGrammarMistakeLevels(categoryId: string, topicId: string): Mi
   if (categoryId === "modals" && topicId === "possibility-probability") return possibilityProbabilityMistakeLevels;
   if (categoryId === "modals" && topicId === "modal-perfects") return modalPerfectsMistakeLevels;
   if (categoryId === "modals" && topicId === "modals-passive") return modalPassiveMistakeLevels;
+  if (categoryId === "nouns" && topicId === "common-proper-nouns") return commonProperNounsLevels;
+  if (categoryId === "nouns" && topicId === "countable-uncountable-nouns") return countableUncountableNounsLevels;
+  if (categoryId === "nouns" && topicId === "singular-plural-nouns") return singularPluralNounsLevels;
+  if (categoryId === "nouns" && topicId === "irregular-plurals") return irregularPluralsLevels;
   if (categoryId === "adjectives" && topicId === "adjective-basics") return adjectiveBasicsLevels;
   if (categoryId === "adjectives" && topicId === "adjective-order") return adjectiveOrderLevels;
   if (categoryId === "adjectives" && topicId === "comparative-adjectives") return comparativeAdjectivesLevels;
