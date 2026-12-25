@@ -227,7 +227,7 @@ export default function CardsPage({ params }: PageProps) {
             type="button"
             onClick={handleAddToVocabulary}
             disabled={checkingAuth}
-            className="flex shrink-0 items-center justify-center gap-1 whitespace-nowrap rounded-xl bg-gradient-to-r from-cyan-400 to-purple-500 px-1.5 py-1.5 text-[11px] font-bold leading-[15px] text-black shadow-md shadow-cyan-500/10 transition-all hover:opacity-95 active:scale-[0.98] disabled:opacity-60 sm:gap-1.5 sm:px-2 sm:text-xs"
+            className="vocabulary-add-word-btn flex shrink-0 items-center justify-center gap-1 whitespace-nowrap rounded-xl bg-gradient-to-r from-cyan-400 to-purple-500 px-1.5 py-1.5 text-[11px] font-bold leading-[15px] text-black shadow-md shadow-cyan-500/10 transition-all hover:opacity-95 active:scale-[0.98] disabled:opacity-60 sm:gap-1.5 sm:px-2 sm:text-xs"
           >
             <BookPlus className="h-3 w-3 shrink-0" />
             <span>{checkingAuth ? 'Checking...' : 'Add to My Vocabulary'}</span>

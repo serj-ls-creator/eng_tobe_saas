@@ -197,7 +197,8 @@ export default function VocabularyListPage() {
         <div className="flex gap-2 overflow-x-auto pb-1 mb-3 scrollbar-none">
           <button
             onClick={() => setStatusFilter("all")}
-            className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-bold transition-all ${
+            data-active={statusFilter === "all" ? "true" : "false"}
+            className={`vocabulary-list-status-pill shrink-0 rounded-full px-3.5 py-1.5 text-xs font-bold transition-all ${
               statusFilter === "all"
                 ? "bg-gradient-to-r from-cyan-400 to-purple-500 text-black shadow-md shadow-cyan-500/10"
                 : "border border-white/10 bg-zinc-900 text-zinc-400 hover:text-white"
@@ -207,7 +208,8 @@ export default function VocabularyListPage() {
           </button>
           <button
             onClick={() => setStatusFilter("new")}
-            className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-bold transition-all ${
+            data-active={statusFilter === "new" ? "true" : "false"}
+            className={`vocabulary-list-status-pill shrink-0 rounded-full px-3.5 py-1.5 text-xs font-bold transition-all ${
               statusFilter === "new"
                 ? "bg-cyan-400 text-black shadow-md shadow-cyan-500/10"
                 : "border border-white/10 bg-zinc-900 text-zinc-400 hover:text-white"
@@ -217,7 +219,8 @@ export default function VocabularyListPage() {
           </button>
           <button
             onClick={() => setStatusFilter("learning")}
-            className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-bold transition-all ${
+            data-active={statusFilter === "learning" ? "true" : "false"}
+            className={`vocabulary-list-status-pill shrink-0 rounded-full px-3.5 py-1.5 text-xs font-bold transition-all ${
               statusFilter === "learning"
                 ? "bg-amber-400 text-black shadow-md shadow-amber-500/10"
                 : "border border-white/10 bg-zinc-900 text-zinc-400 hover:text-white"
@@ -227,7 +230,8 @@ export default function VocabularyListPage() {
           </button>
           <button
             onClick={() => setStatusFilter("learned")}
-            className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-bold transition-all ${
+            data-active={statusFilter === "learned" ? "true" : "false"}
+            className={`vocabulary-list-status-pill shrink-0 rounded-full px-3.5 py-1.5 text-xs font-bold transition-all ${
               statusFilter === "learned"
                 ? "bg-emerald-400 text-black shadow-md shadow-emerald-500/10"
                 : "border border-white/10 bg-zinc-900 text-zinc-400 hover:text-white"
@@ -244,7 +248,7 @@ export default function VocabularyListPage() {
               value={selectedSet}
               onChange={(event) => setSelectedSet(event.target.value)}
               aria-label="Filter by category"
-              className={`w-full appearance-none rounded-full border py-1.5 pl-2.5 pr-7 text-[11px] font-bold shadow-md transition-all focus:outline-none focus:ring-2 focus:ring-cyan-400/50 ${
+              className={`vocabulary-list-filter-select w-full appearance-none rounded-full border py-1.5 pl-2.5 pr-7 text-[11px] font-bold shadow-md transition-all focus:outline-none focus:ring-2 focus:ring-cyan-400/50 ${
                 selectedSet === "all"
                   ? "border-cyan-300/60 bg-zinc-900 text-cyan-100 shadow-cyan-500/10"
                   : "border-purple-400/60 bg-zinc-900 text-purple-200 shadow-purple-500/10"
@@ -264,7 +268,7 @@ export default function VocabularyListPage() {
               value={sortMode}
               onChange={(event) => setSortMode(event.target.value as WordSortMode)}
               aria-label="Sort words"
-              className="w-full appearance-none rounded-full border border-cyan-300/40 bg-zinc-900 py-1.5 pl-2.5 pr-7 text-[11px] font-bold text-cyan-100 shadow-md shadow-cyan-500/5 transition-all focus:outline-none focus:ring-2 focus:ring-cyan-400/50"
+              className="vocabulary-list-filter-select w-full appearance-none rounded-full border border-cyan-300/40 bg-zinc-900 py-1.5 pl-2.5 pr-7 text-[11px] font-bold text-cyan-100 shadow-md shadow-cyan-500/5 transition-all focus:outline-none focus:ring-2 focus:ring-cyan-400/50"
             >
               <option className="bg-zinc-900 text-white" value="alphabetical">A–Z</option>
               <option className="bg-zinc-900 text-white" value="alphabetical-reverse">Z–A</option>
@@ -358,7 +362,7 @@ export default function VocabularyListPage() {
 
                   {/* Translation */}
                   {displaySettings.showTranslation && word.translation && (
-                    <p className="text-xs font-medium text-pink-300 mt-1">
+                    <p className="vocabulary-list-translation text-xs font-medium text-pink-300 mt-1">
                       {word.translation}
                     </p>
                   )}
@@ -373,7 +377,7 @@ export default function VocabularyListPage() {
 
                   {/* Notes */}
                   {displaySettings.showNotes && word.notes && (
-                    <div className="mt-2 rounded-lg bg-zinc-800/60 p-2 text-[11px] text-zinc-300 italic border border-white/5">
+                    <div className="vocabulary-list-notes-box mt-2 rounded-lg bg-zinc-800/60 p-2 text-[11px] text-zinc-300 italic border border-white/5">
                       💡 {word.notes}
                     </div>
                   )}

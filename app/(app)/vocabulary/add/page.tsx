@@ -431,7 +431,7 @@ function AddWordForm() {
                 value={translation}
                 onChange={(e) => setTranslation(e.target.value)}
                 placeholder="Translation in your language"
-                className="w-full rounded-xl border border-pink-500/20 bg-zinc-800 px-3.5 py-2.5 text-sm text-pink-200 placeholder-zinc-600 focus:border-pink-400 focus:outline-none"
+                className="vocabulary-add-translation-input w-full rounded-xl border border-pink-500/20 bg-zinc-800 px-3.5 py-2.5 text-sm text-pink-200 placeholder-zinc-600 focus:border-pink-400 focus:outline-none"
               />
             </div>
 

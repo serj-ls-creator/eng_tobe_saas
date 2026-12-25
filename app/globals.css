@@ -344,8 +344,44 @@ a {
   .app-shell[data-color-mode="light"] .grammar-hero-eyebrow,
   .app-shell[data-color-mode="light"] .grammar-topic-card-subtitle,
   .app-shell[data-color-mode="light"] .synonym-pair-selected,
-  .app-shell[data-color-mode="light"] .synonym-pair-selected span {
+  .app-shell[data-color-mode="light"] .synonym-pair-selected span,
+  .app-shell[data-color-mode="light"] .vocabulary-add-translation-input,
+  .app-shell[data-color-mode="light"] .vocabulary-list-filter-select,
+  .app-shell[data-color-mode="light"] .vocabulary-list-translation {
     color: #1d4ed8 !important;
+  }
+  .app-shell[data-color-mode="light"] .vocabulary-add-word-btn {
+    background: #22d3ee !important;
+    background-image: none !important;
+    color: #050505 !important;
+    box-shadow: none !important;
+  }
+  .app-shell[data-color-mode="light"] .vocabulary-add-word-btn:hover {
+    background: #06b6d4 !important;
+  }
+  .app-shell[data-color-mode="light"] .vocabulary-list-status-pill[data-active="true"] {
+    background: #22d3ee !important;
+    background-image: none !important;
+    color: #050505 !important;
+    box-shadow: none !important;
+  }
+  .app-shell[data-color-mode="light"] .vocabulary-settings-field-card {
+    background: color-mix(in srgb, #3b82f6 6%, #ffffff) !important;
+    border-color: color-mix(in srgb, #3b82f6 14%, #ffffff) !important;
+  }
+  .app-shell[data-color-mode="light"] .vocabulary-settings-field-card:hover {
+    background: color-mix(in srgb, #3b82f6 10%, #ffffff) !important;
+  }
+  .app-shell[data-color-mode="light"] .vocabulary-settings-field-desc {
+    color: #000000 !important;
+  }
+  .app-shell[data-color-mode="light"] .vocabulary-settings-set-card {
+    background: color-mix(in srgb, #8b5cf6 6%, #ffffff) !important;
+    border-color: color-mix(in srgb, #8b5cf6 14%, #ffffff) !important;
+  }
+  .app-shell[data-color-mode="light"] .vocabulary-list-notes-box {
+    background: color-mix(in srgb, #14b8a6 6%, #ffffff) !important;
+    border-color: color-mix(in srgb, #14b8a6 14%, #ffffff) !important;
   }
   .app-shell[data-color-mode="light"] .tree-item { background: var(--color-surface); }
   .app-shell[data-color-mode="light"] .answer-option-idle {

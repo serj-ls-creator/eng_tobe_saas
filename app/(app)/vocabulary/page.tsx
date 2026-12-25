@@ -142,7 +142,7 @@ export default function VocabularyHubPage() {
         <div className="fade-up fade-up-d1 mb-4 grid grid-cols-2 gap-3">
           <Link
             href="/vocabulary/add"
-            className="flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-cyan-400 to-purple-500 px-4 py-3.5 text-xs font-bold text-black shadow-md shadow-cyan-500/10 transition-transform active:scale-[0.98] hover:opacity-95"
+            className="vocabulary-add-word-btn flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-cyan-400 to-purple-500 px-4 py-3.5 text-xs font-bold text-black shadow-md shadow-cyan-500/10 transition-transform active:scale-[0.98] hover:opacity-95"
           >
             <Plus className="h-4 w-4 stroke-[3]" />
             <span>Add word</span>

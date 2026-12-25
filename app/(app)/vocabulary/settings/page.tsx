@@ -238,7 +238,7 @@ export default function VocabularySettingsPage() {
                   key={opt.key}
                   type="button"
                   onClick={() => toggleField(opt.key)}
-                  className="w-full flex items-start gap-3 rounded-xl border border-white/5 bg-zinc-800/60 p-3 text-left transition-colors hover:bg-zinc-800 cursor-pointer"
+                  className="vocabulary-settings-field-card w-full flex items-start gap-3 rounded-xl border border-white/5 bg-zinc-800/60 p-3 text-left transition-colors hover:bg-zinc-800 cursor-pointer"
                 >
                   <div
                     className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-lg border transition-colors ${
@@ -253,7 +253,7 @@ export default function VocabularySettingsPage() {
                     <div className={`text-xs font-bold ${isChecked ? "text-white" : "text-zinc-400"}`}>
                       {opt.label}
                     </div>
-                    <div className="text-[11px] text-zinc-500 mt-0.5">
+                    <div className="vocabulary-settings-field-desc text-[11px] text-zinc-500 mt-0.5">
                       {opt.description}
                     </div>
                   </div>
@@ -361,7 +361,7 @@ export default function VocabularySettingsPage() {
 
           <div className="space-y-2">
             {/* General (Default) */}
-            <div className="flex items-center justify-between rounded-xl border border-white/5 bg-zinc-800/40 px-3.5 py-2.5">
+            <div className="vocabulary-settings-set-card flex items-center justify-between rounded-xl border border-white/5 bg-zinc-800/40 px-3.5 py-2.5">
               <div className="flex items-center gap-2.5">
                 <Folder className="h-4 w-4 text-zinc-400" />
                 <div>
@@ -382,7 +382,7 @@ export default function VocabularySettingsPage() {
               return (
                 <div
                   key={s.id}
-                  className="flex items-center justify-between rounded-xl border border-white/5 bg-zinc-800/60 px-3.5 py-2.5 transition-colors hover:border-white/10"
+                  className="vocabulary-settings-set-card flex items-center justify-between rounded-xl border border-white/5 bg-zinc-800/60 px-3.5 py-2.5 transition-colors hover:border-white/10"
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
                     <Folder className="h-4 w-4 text-purple-400 shrink-0" />
