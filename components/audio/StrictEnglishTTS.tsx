@@ -71,9 +71,12 @@ export function speakStrictEnglish(
     }
 
     try {
-      window.speechSynthesis.cancel();
+      const wasSpeaking = window.speechSynthesis.speaking || window.speechSynthesis.pending;
+      if (wasSpeaking) {
+        window.speechSynthesis.cancel();
+      }
 
-      setTimeout(() => {
+      const startSpeech = () => {
         try {
           const utterance = new SpeechSynthesisUtterance(text);
           utterance.voice = preferredVoice;
@@ -97,7 +100,13 @@ export function speakStrictEnglish(
           console.error('❌ Error creating utterance:', error);
           callbacks?.onError?.(error);
         }
-      }, 100);
+      };
+
+      if (wasSpeaking) {
+        setTimeout(startSpeech, 50);
+      } else {
+        startSpeech();
+      }
 
       return true;
     } catch (error) {
@@ -160,6 +169,11 @@ export function StrictEnglishTTS({ text, className = '', autoPlay = false }: Str
 
     loadVoices();
 
+    const handleVoicesChanged = () => {
+      loadVoices();
+    };
+    window.speechSynthesis.addEventListener?.('voiceschanged', handleVoicesChanged);
+
     let attempts = 0;
     const interval = window.setInterval(() => {
       attempts += 1;
@@ -170,22 +184,29 @@ export function StrictEnglishTTS({ text, className = '', autoPlay = false }: Str
     }, 300);
 
     return () => {
+      window.speechSynthesis.removeEventListener?.('voiceschanged', handleVoicesChanged);
       window.clearInterval(interval);
     };
   }, []);
 
   const speak = useCallback(() => {
-    if (!('speechSynthesis' in window)) {
+    if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
       setIsSupported(false);
       return;
     }
 
-    if (!voicesLoaded) {
-      window.speechSynthesis.getVoices();
-      return;
-    }
-
-    if (!isSupported) {
+    const voices = window.speechSynthesis.getVoices();
+    if (voices.length > 0) {
+      const englishVoices = voices.filter(
+        (voice) => voice.lang && voice.lang.toLowerCase().startsWith('en'),
+      );
+      if (englishVoices.length === 0) {
+        setIsSupported(false);
+        return;
+      }
+      setVoicesLoaded(true);
+      setIsSupported(true);
+    } else if (!voicesLoaded) {
       return;
     }
 
@@ -196,10 +217,9 @@ export function StrictEnglishTTS({ text, className = '', autoPlay = false }: Str
     });
 
     if (!success) {
-      setIsSupported(false);
       setIsSpeaking(false);
     }
-  }, [isSupported, text, voicesLoaded]);
+  }, [text, voicesLoaded]);
 
   useEffect(() => {
     if (autoPlay && isSupported && voicesLoaded && hasAutoPlayedRef.current !== text) {
