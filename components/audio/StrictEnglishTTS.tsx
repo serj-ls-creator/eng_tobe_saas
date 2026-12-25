@@ -6,6 +6,12 @@ import { Volume2, VolumeX } from 'lucide-react';
 // Keep a module-level reference so Chromium/Safari GC does not collect the active utterance before onend fires.
 let activeUtterance: SpeechSynthesisUtterance | null = null;
 
+function isEnglishVoice(voice: SpeechSynthesisVoice): boolean {
+  if (!voice.lang || typeof voice.lang !== 'string') return false;
+  const normalized = voice.lang.replace('_', '-').toLowerCase();
+  return normalized === 'en' || normalized.startsWith('en-');
+}
+
 export function pickPreferredEnglishVoice(englishVoices: SpeechSynthesisVoice[]): SpeechSynthesisVoice | null {
   if (!englishVoices || englishVoices.length === 0) return null;
 
@@ -28,13 +34,14 @@ export function pickPreferredEnglishVoice(englishVoices: SpeechSynthesisVoice[])
   ];
 
   try {
-    const exactUS = englishVoices.filter((v) => v.lang === 'en-US');
-    const candidates = exactUS.length ? exactUS : englishVoices;
+    const exactUS = englishVoices.filter((v) => v.lang.replace('_', '-').toLowerCase() === 'en-us');
+    const pool = exactUS.length ? exactUS : englishVoices;
+    const localPool = pool.filter((v) => v.localService);
+    const candidates = localPool.length ? localPool : pool;
 
     const byName = candidates.find((v) => maleHints.some((hint) => v.name.toLowerCase().includes(hint)));
     return byName ?? candidates[0];
-  } catch (error) {
-    console.error('Error picking voice:', error);
+  } catch {
     return englishVoices[0] || null;
   }
 }
@@ -55,28 +62,23 @@ export function speakStrictEnglish(
     const synth = window.speechSynthesis;
     const voices = synth.getVoices();
     if (!Array.isArray(voices)) {
-      console.log('❌ STRICT TTS: getVoices did not return an array');
       return false;
     }
 
-    const englishVoices = voices.filter(
-      (voice) => voice.lang && typeof voice.lang === 'string' && voice.lang.toLowerCase().startsWith('en'),
-    );
+    const englishVoices = voices.filter(isEnglishVoice);
 
     // STRICT: When the browser has loaded voices and none are English, NEVER speak (prevents Russian/foreign voice fallback)
     if (voices.length > 0 && englishVoices.length === 0) {
-      console.log('❌ STRICT TTS: No English voices available - speech aborted');
       return false;
     }
 
     const preferredVoice = englishVoices.length > 0 ? pickPreferredEnglishVoice(englishVoices) : null;
-    const fallbackLocalVoice =
+    const fallbackVoice =
       englishVoices.find((v) => v.localService && v !== preferredVoice) ??
       englishVoices.find((v) => v !== preferredVoice) ??
       null;
 
-    const wasSpeaking = synth.speaking || synth.pending;
-    if (wasSpeaking) {
+    if (synth.speaking || synth.pending) {
       synth.cancel();
     }
     if (synth.paused) {
@@ -89,7 +91,7 @@ export function speakStrictEnglish(
         activeUtterance = utterance;
         if (voice) {
           utterance.voice = voice;
-          utterance.lang = voice.lang || 'en-US';
+          utterance.lang = voice.lang.replace('_', '-') || 'en-US';
         } else {
           utterance.lang = 'en-US';
         }
@@ -106,33 +108,26 @@ export function speakStrictEnglish(
         };
         utterance.onerror = (event) => {
           if (activeUtterance === utterance) activeUtterance = null;
-          if (allowFallbackRetry && fallbackLocalVoice && voice !== fallbackLocalVoice) {
-            runUtterance(fallbackLocalVoice, false);
+          if (allowFallbackRetry && fallbackVoice && voice !== fallbackVoice) {
+            runUtterance(fallbackVoice, false);
             return;
           }
-          console.warn('StrictEnglishTTS utterance error:', event);
           callbacks?.onError?.(event);
         };
 
         if (synth.paused) {
           synth.resume();
         }
+        // Call synchronously within the user gesture so mobile browsers (iOS/Android) do not block playback.
         synth.speak(utterance);
       } catch (error) {
-        console.error('❌ Error creating utterance:', error);
         callbacks?.onError?.(error);
       }
     };
 
-    if (wasSpeaking) {
-      setTimeout(() => runUtterance(preferredVoice, true), 50);
-    } else {
-      runUtterance(preferredVoice, true);
-    }
-
+    runUtterance(preferredVoice, true);
     return true;
-  } catch (error) {
-    console.error('❌ StrictEnglishTTS error:', error);
+  } catch {
     return false;
   }
 }
@@ -149,7 +144,6 @@ export function StrictEnglishTTS({ text, className = '', autoPlay = false }: Str
   const [voicesLoaded, setVoicesLoaded] = useState(false);
   const hasAutoPlayedRef = useRef<string | null>(null);
 
-  // Load voices on mount
   useEffect(() => {
     if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
       setIsSupported(false);
@@ -165,21 +159,11 @@ export function StrictEnglishTTS({ text, className = '', autoPlay = false }: Str
           return false;
         }
 
-        const englishVoices = voices.filter(
-          (voice) => voice.lang && voice.lang.toLowerCase().startsWith('en'),
-        );
-
-        if (englishVoices.length === 0) {
-          console.log('❌ NO ENGLISH VOICES - TTS DISABLED');
-          setIsSupported(false);
-        } else {
-          setIsSupported(true);
-        }
-
+        const englishVoices = voices.filter(isEnglishVoice);
+        setIsSupported(englishVoices.length > 0);
         setVoicesLoaded(true);
         return true;
-      } catch (error) {
-        console.error('❌ Error loading voices:', error);
+      } catch {
         setIsSupported(false);
         return false;
       }
@@ -215,9 +199,7 @@ export function StrictEnglishTTS({ text, className = '', autoPlay = false }: Str
 
     const voices = window.speechSynthesis.getVoices();
     if (voices.length > 0) {
-      const englishVoices = voices.filter(
-        (voice) => voice.lang && voice.lang.toLowerCase().startsWith('en'),
-      );
+      const englishVoices = voices.filter(isEnglishVoice);
       if (englishVoices.length === 0) {
         setIsSupported(false);
         return;
@@ -251,6 +233,14 @@ export function StrictEnglishTTS({ text, className = '', autoPlay = false }: Str
     setIsSpeaking(false);
   };
 
+  const handleClick = () => {
+    if (isSpeaking && typeof window !== 'undefined' && window.speechSynthesis?.speaking) {
+      stopSpeaking();
+      return;
+    }
+    speak();
+  };
+
   if (!isSupported) {
     return (
       <div className={`flex items-center text-zinc-500 ${className}`} title="English TTS not available">
@@ -262,7 +252,7 @@ export function StrictEnglishTTS({ text, className = '', autoPlay = false }: Str
   return (
     <button
       type="button"
-      onClick={isSpeaking ? stopSpeaking : speak}
+      onClick={handleClick}
       className={`strict-english-tts-button flex items-center justify-center w-8 h-8 rounded-lg bg-yellow-500/10 hover:bg-yellow-500/20 text-yellow-400 transition-colors ${className}`}
       title={isSpeaking ? 'Stop speaking' : 'Speak text (English Only)'}
     >
