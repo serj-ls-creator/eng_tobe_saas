@@ -128,8 +128,9 @@ a {
   .app-shell:has(.activity-shell) .app-topbar,
   .app-shell:has(.activity-page-active) .app-topbar,
   .app-shell .app-topbar-static {
-    position: static !important;
+    position: relative !important;
     top: auto !important;
+    z-index: 40 !important;
   }
   .app-topbar-inner-brand {
     padding-left: 0.5rem;
@@ -341,7 +342,9 @@ a {
     border-color: color-mix(in srgb, var(--category-tint-color, var(--grammar-category-color)) 14%, #ffffff);
   }
   .app-shell[data-color-mode="light"] .grammar-hero-eyebrow,
-  .app-shell[data-color-mode="light"] .grammar-topic-card-subtitle {
+  .app-shell[data-color-mode="light"] .grammar-topic-card-subtitle,
+  .app-shell[data-color-mode="light"] .synonym-pair-selected,
+  .app-shell[data-color-mode="light"] .synonym-pair-selected span {
     color: #1d4ed8 !important;
   }
   .app-shell[data-color-mode="light"] .tree-item { background: var(--color-surface); }

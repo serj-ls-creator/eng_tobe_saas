@@ -45,7 +45,7 @@ export function IdiomFlipCard({ idiom, isFlipped, onFlip }: IdiomFlipCardProps) 
         >
         {/* Front side */}
         <div 
-          className="absolute inset-0 rounded-[32px] border border-white/10 flex flex-col justify-center items-center p-8"
+          className="flip-card-face absolute inset-0 rounded-[32px] border border-white/10 flex flex-col justify-center items-center p-8"
           style={{ 
             backfaceVisibility: 'hidden',
             backgroundColor: '#0F172A'
@@ -69,7 +69,7 @@ export function IdiomFlipCard({ idiom, isFlipped, onFlip }: IdiomFlipCardProps) 
 
         {/* Back side */}
         <div 
-          className="absolute inset-0 rounded-[32px] border border-white/10 flex flex-col justify-center items-center p-8"
+          className="flip-card-face absolute inset-0 rounded-[32px] border border-white/10 flex flex-col justify-center items-center p-8"
           style={{
             backfaceVisibility: 'hidden',
             transform: 'rotateY(180deg)',

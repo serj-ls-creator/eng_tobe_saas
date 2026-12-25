@@ -6,7 +6,6 @@ import { useRouter } from 'next/navigation';
 import { TopBar } from '@/components/layout/TopBar';
 import { Card } from '@/components/ui/card';
 import { CompletionModal } from '@/components/ui/CompletionModal';
-import { FlyingWords } from '@/components/ui/FlyingWords';
 import { usePoints } from '@/lib/usePoints';
 import { PEOPLE } from '@/data/words/basicadvanced/people';
 import { WORLD } from '@/data/words/basicadvanced/world';
@@ -229,7 +228,7 @@ export default function SynonymPairPage({ params }: PageProps) {
       return 'bg-red-500/20 border-red-500/50 text-red-400 cursor-default';
     }
     if (selectedLeft === index) {
-      return 'bg-cyan-500/20 border-cyan-400/60 text-cyan-300 cursor-pointer ring-1 ring-cyan-400/40';
+      return 'synonym-pair-selected bg-cyan-500/20 border-cyan-400/60 text-cyan-300 cursor-pointer ring-1 ring-cyan-400/40';
     }
     return 'bg-slate-800/60 border-white/10 text-white hover:bg-slate-700/60 hover:border-white/20 cursor-pointer';
   };
@@ -242,7 +241,7 @@ export default function SynonymPairPage({ params }: PageProps) {
       return 'bg-red-500/20 border-red-500/50 text-red-400 cursor-default';
     }
     if (selectedRight === index) {
-      return 'bg-cyan-500/20 border-cyan-400/60 text-cyan-300 cursor-pointer ring-1 ring-cyan-400/40';
+      return 'synonym-pair-selected bg-cyan-500/20 border-cyan-400/60 text-cyan-300 cursor-pointer ring-1 ring-cyan-400/40';
     }
     if (selectedLeft === null) {
       return 'bg-slate-800/60 border-white/10 text-slate-400 cursor-not-allowed opacity-60';
@@ -277,8 +276,6 @@ export default function SynonymPairPage({ params }: PageProps) {
   return (
     <div className="min-h-screen bg-black text-white relative" suppressHydrationWarning={true}>
       <TopBar points={points} />
-
-      <FlyingWords words={words.map(w => w.advanced)} />
 
       <div className="activity-shell relative z-10 max-w-2xl">
         {/* Header */}

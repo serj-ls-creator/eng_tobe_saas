@@ -36,7 +36,7 @@ const PHRASAL_VERB_ACTIVITIES: Activity[] = [
   {
     id: "letter-hunt",
     name: "Letter Hunt",
-    description: "Find missing letters"
+    description: "Coming Soon"
   },
   {
     id: "unscramble",

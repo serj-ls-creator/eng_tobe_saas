@@ -39,6 +39,8 @@ Home uses the dedicated light-theme category artwork from `data/pic/light` when 
 - Grammar search matches use a cyan highlight (`#67E8F9`) with black text in light mode.
 - Grammar, Words, Phrasal Verbs, Idioms, Sentences, and Games category cards (`.grammar-category-card`, `.words-category-card`, `.category-tint-card`) use a subtle light-mode-only tint derived from each category's icon color (`6%` color-mix with `#FFFFFF` for background and `14%` for border). Grammar and Words expandable cards also show topic count pills (`N topic` / `N topics`) next to category titles.
 - Grammar hero eyebrows (`.grammar-hero-eyebrow`) and topic activity card subtitles (`.grammar-topic-card-subtitle`) use dark blue (`#1D4ED8`) in light mode for crisp readability on light surfaces.
+- Idioms (`IdiomFlipCard`) and Phrasal Verbs (`PhrasalVerbFlipCard`) card activities share the `.flip-card-face` class with Words (`FlipCard`), applying the warm light card surface (`#FFFAF2`), `#D8D3CF` border, and dark typography in light mode.
+- Synonym Pair activities across Words, Idioms, and Phrasal Verbs omit the `FlyingWords` background animation in both dark and light modes, and selected items (`.synonym-pair-selected`) use dark blue (`#1D4ED8`) text in light mode while keeping `text-cyan-300` in dark mode.
 
 ## Route themes
 
@@ -88,4 +90,5 @@ When adding a page, use the shared components and token utilities first. Keep a 
 - Activity pages now share the `activity-shell` width and page-inset rule while keeping activity-specific classes.
 - Words, Idioms, and Phrasal Verbs browsing pages (main, category/topic, level/subcategory) use a quieter section hero: a sentence-case eyebrow with an accent dot, `font-semibold` headings, relaxed body text, and `p-4` insets, while keeping the shared `section-hero` gradient background and route-accent border. Back links use a Lucide `ArrowLeft`.
 - Idioms level pages and Phrasal Verbs topic pages render their activity and subcategory cards with multicolored Lucide icons: each card carries its own fitting icon and semantic color through local `IDIOM_ACTIVITY_ICONS` and `PHRASAL_VERB_SUBCATEGORY_STYLES` maps (`backgroundColor: ${color}25` container + matching icon color), complementing rather than replacing the route accent.
+- Idioms (`IdiomFlipCard`) and Phrasal Verbs (`PhrasalVerbFlipCard`) flip cards share `.flip-card-face` with Words (`FlipCard`) for consistent light-mode card surfaces and typography; Phrasal Verbs `Letter Hunt` is marked `Coming Soon`; and Synonym Pair activities across Words, Idioms, and Phrasal Verbs omit `FlyingWords` and use `#1D4ED8` for selected item text in light mode.
 - This migration is incremental: unique lesson illustrations, game-specific visuals, semantic status colors, and some legacy page styles still use local values. Review those in context before replacing them; the public landing page remains out of scope.
