@@ -43,6 +43,9 @@ import { permissionRequestsOffersMistakeLevels } from "@/data/grammar/modals/per
 import { possibilityProbabilityMistakeLevels } from "@/data/grammar/modals/possibility-probability";
 import { modalPerfectsMistakeLevels } from "@/data/grammar/modals/modal-perfects";
 import { modalPassiveMistakeLevels } from "@/data/grammar/modals/modals-passive";
+import { possessiveNounsMistakeLevels } from "@/data/grammar/nouns/possessive-nouns";
+import { collectiveNounsMistakeLevels } from "@/data/grammar/nouns/collective-nouns";
+import { compoundNounsMistakeLevels } from "@/data/grammar/nouns/compound-nouns";
 import { commonProperNounsLevels } from "@/data/grammar/nouns/common-proper-nouns";
 import { countableUncountableNounsLevels } from "@/data/grammar/nouns/countable-uncountable-nouns";
 import { singularPluralNounsLevels } from "@/data/grammar/nouns/singular-plural-nouns";
@@ -255,6 +258,9 @@ export function getGrammarMistakeLevels(categoryId: string, topicId: string): Mi
   if (categoryId === "modals" && topicId === "possibility-probability") return possibilityProbabilityMistakeLevels;
   if (categoryId === "modals" && topicId === "modal-perfects") return modalPerfectsMistakeLevels;
   if (categoryId === "modals" && topicId === "modals-passive") return modalPassiveMistakeLevels;
+  if (categoryId === "nouns" && topicId === "possessive-nouns") return possessiveNounsMistakeLevels;
+  if (categoryId === "nouns" && topicId === "collective-nouns") return collectiveNounsMistakeLevels;
+  if (categoryId === "nouns" && topicId === "compound-nouns") return compoundNounsMistakeLevels;
   if (categoryId === "nouns" && topicId === "common-proper-nouns") return commonProperNounsLevels;
   if (categoryId === "nouns" && topicId === "countable-uncountable-nouns") return countableUncountableNounsLevels;
   if (categoryId === "nouns" && topicId === "singular-plural-nouns") return singularPluralNounsLevels;
