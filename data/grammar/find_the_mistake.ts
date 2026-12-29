@@ -50,6 +50,13 @@ import { commonProperNounsLevels } from "@/data/grammar/nouns/common-proper-noun
 import { countableUncountableNounsLevels } from "@/data/grammar/nouns/countable-uncountable-nouns";
 import { singularPluralNounsLevels } from "@/data/grammar/nouns/singular-plural-nouns";
 import { irregularPluralsLevels } from "@/data/grammar/nouns/irregular-plurals";
+import { nounFormationLevels } from "@/data/grammar/nouns/noun-formation";
+import { nounNounStructuresLevels } from "@/data/grammar/nouns/noun-noun-structures";
+import { presentParticiplesLevels } from "@/data/grammar/participles/present-participles";
+import { pastParticiplesLevels } from "@/data/grammar/participles/past-participles";
+import { perfectParticiplesLevels } from "@/data/grammar/participles/perfect-participles";
+import { participialAdjectivesLevels } from "@/data/grammar/participles/participial-adjectives";
+import { participialClausesLevels } from "@/data/grammar/participles/participial-clauses";
 import { ADJECTIVE_LESSONS } from "@/constants/grammar-lessons/adjectives";
 import { ADVERB_LESSONS } from "@/constants/grammar-lessons/adverbs";
 import { CONDITIONAL_LESSONS } from "@/constants/grammar-lessons/conditionals";
@@ -265,6 +272,13 @@ export function getGrammarMistakeLevels(categoryId: string, topicId: string): Mi
   if (categoryId === "nouns" && topicId === "countable-uncountable-nouns") return countableUncountableNounsLevels;
   if (categoryId === "nouns" && topicId === "singular-plural-nouns") return singularPluralNounsLevels;
   if (categoryId === "nouns" && topicId === "irregular-plurals") return irregularPluralsLevels;
+  if (categoryId === "nouns" && topicId === "noun-formation") return nounFormationLevels;
+  if (categoryId === "nouns" && topicId === "noun-noun-structures") return nounNounStructuresLevels;
+  if (categoryId === "participles" && topicId === "present-participles") return presentParticiplesLevels;
+  if (categoryId === "participles" && topicId === "past-participles") return pastParticiplesLevels;
+  if (categoryId === "participles" && topicId === "perfect-participles") return perfectParticiplesLevels;
+  if (categoryId === "participles" && topicId === "participial-adjectives") return participialAdjectivesLevels;
+  if (categoryId === "participles" && topicId === "participial-clauses") return participialClausesLevels;
   if (categoryId === "adjectives" && topicId === "adjective-basics") return adjectiveBasicsLevels;
   if (categoryId === "adjectives" && topicId === "adjective-order") return adjectiveOrderLevels;
   if (categoryId === "adjectives" && topicId === "comparative-adjectives") return comparativeAdjectivesLevels;
