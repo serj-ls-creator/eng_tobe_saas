@@ -57,6 +57,8 @@ import { pastParticiplesLevels } from "@/data/grammar/participles/past-participl
 import { perfectParticiplesLevels } from "@/data/grammar/participles/perfect-participles";
 import { participialAdjectivesLevels } from "@/data/grammar/participles/participial-adjectives";
 import { participialClausesLevels } from "@/data/grammar/participles/participial-clauses";
+import { reducedRelativeClausesLevels } from "@/data/grammar/participles/reduced-relative-clauses";
+import { participleClausesCauseTimeResultLevels } from "@/data/grammar/participles/participle-clauses-cause-time-result";
 import { ADJECTIVE_LESSONS } from "@/constants/grammar-lessons/adjectives";
 import { ADVERB_LESSONS } from "@/constants/grammar-lessons/adverbs";
 import { CONDITIONAL_LESSONS } from "@/constants/grammar-lessons/conditionals";
@@ -279,6 +281,8 @@ export function getGrammarMistakeLevels(categoryId: string, topicId: string): Mi
   if (categoryId === "participles" && topicId === "perfect-participles") return perfectParticiplesLevels;
   if (categoryId === "participles" && topicId === "participial-adjectives") return participialAdjectivesLevels;
   if (categoryId === "participles" && topicId === "participial-clauses") return participialClausesLevels;
+  if (categoryId === "participles" && topicId === "reduced-relative-clauses") return reducedRelativeClausesLevels;
+  if (categoryId === "participles" && topicId === "participle-clauses-cause-time-result") return participleClausesCauseTimeResultLevels;
   if (categoryId === "adjectives" && topicId === "adjective-basics") return adjectiveBasicsLevels;
   if (categoryId === "adjectives" && topicId === "adjective-order") return adjectiveOrderLevels;
   if (categoryId === "adjectives" && topicId === "comparative-adjectives") return comparativeAdjectivesLevels;
